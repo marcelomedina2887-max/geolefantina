@@ -20,3 +20,6 @@ GEOLEFANTINA · Community manager con IA (app independiente)
 4) TUS DATOS
    Fotos, publicaciones y resultados se guardan en el dispositivo donde usás la app.
    Usá Mi marca > Copia de seguridad para guardarlos o pasarlos a otro dispositivo.
+
+5) SERVIDOR (publicación automática, WhatsApp, usuarios y equipo)
+   Seguí GUIA-SERVIDOR.md. Mientras config.js esté vacío, la app funciona en modo local.

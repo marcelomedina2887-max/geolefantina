@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geolefantina</title>
+<script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#00647b">
 <link rel="icon" href="icon-192.png">
@@ -76,9 +77,9 @@ label{font-weight:700;font-size:14px;display:grid;gap:4px}
 .item .s{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .net{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
 .net i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.n-instagram i{background:var(--ig)}.n-facebook i{background:var(--fb)}.n-tiktok i{background:var(--tt)}
+.n-instagram i{background:var(--ig)}.n-facebook i{background:var(--fb)}.n-tiktok i{background:var(--tt)}.n-whatsapp i{background:#25d366}
 .badge{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--line)}
-.b-programado{background:#f6d48f;color:#3b2a00}.b-publicado{background:#bfe8c9;color:#0d3b1a}.b-borrador{background:var(--line)}
+.b-programado{background:#f6d48f;color:#3b2a00}.b-publicado{background:#bfe8c9;color:#0d3b1a}.b-borrador{background:var(--line)}.b-publicando{background:#cfe3f6;color:#0b2a4a}.b-error{background:#f6c9c4;color:#5a0d06}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .thumb{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:2px solid var(--line);padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
 .thumb.sel{border-color:var(--rasp);box-shadow:0 0 0 3px var(--rasp)}
@@ -96,7 +97,7 @@ label{font-weight:700;font-size:14px;display:grid;gap:4px}
 .checks label{display:flex;align-items:center;gap:8px;background:var(--soft);padding:8px 14px;border-radius:99px;min-height:44px;cursor:pointer;font-size:15px}
 .checks input{width:18px;height:18px;accent-color:var(--rasp)}
 .piece{display:grid;gap:10px;border-left:6px solid var(--rasp);padding:16px;border-radius:0 18px 18px 0;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.piece.n-facebook{border-left-color:var(--fb)}.piece.n-tiktok{border-left-color:var(--tt)}
+.piece.n-facebook{border-left-color:var(--fb)}.piece.n-tiktok{border-left-color:var(--tt)}.piece.n-whatsapp{border-left-color:#25d366}
 .tags{color:var(--rasp2);font-weight:700;font-size:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .dh{font-weight:800;font-size:13px;color:var(--mute);text-align:center}
@@ -117,11 +118,21 @@ label{font-weight:700;font-size:14px;display:grid;gap:4px}
 .bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
 .bar .tr{background:var(--soft);border-radius:99px;height:18px;overflow:hidden}
 .bar .fl{height:100%;background:var(--rasp);border-radius:99px}
-.bar .fl.n-facebook{background:var(--fb)}.bar .fl.n-tiktok{background:var(--tt)}
+.bar .fl.n-facebook{background:var(--fb)}.bar .fl.n-tiktok{background:var(--tt)}.bar .fl.n-whatsapp{background:#25d366}.chip.n-whatsapp{box-shadow:inset 4px 0 #25d366}
 .bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 td input{width:90px;padding:6px 8px}
+body:not(.en-nube) .nube{display:none!important}body.en-nube .local{display:none!important}
+.auth{position:fixed;inset:0;background:var(--choc);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}
+.auth .card{width:min(440px,100%);display:grid;gap:12px}
+.auth .logo2{width:96px;height:96px;border-radius:50%;margin:0 auto}
+.err{color:#b3261e;font-weight:700;font-size:14px}
+.chatlog{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:8px 12px;border-radius:14px;background:var(--soft);white-space:pre-wrap;font-size:15px}
+.msg small{display:block;font-size:12px;opacity:.75}
+.msg.geo{align-self:flex-end;background:var(--choc);color:var(--cream)}.msg.persona{align-self:flex-end;background:var(--honey);color:#03222a}
+.ok{color:#137333;font-weight:800}
 .ai-out{white-space:pre-wrap;background:var(--soft);border-radius:18px;padding:16px;min-height:60px}
 .empty{text-align:center;padding:30px 16px;color:var(--mute)}
 dialog{border:0;border-radius:24px;padding:0;width:min(680px,94vw);background:var(--card);color:var(--ink)}
@@ -145,17 +156,18 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
   <div class="top">
    <div class="logo">
     <img src="logo.png" alt="Logo de Geolefantina, pastelería dulce">
-    <div><h1>Geolefantina</h1><small>tu community manager con IA</small></div>
+    <div><h1>Geolefantina</h1><small>Geo, tu community manager con IA</small></div>
    </div>
    <div class="aistate" id="aistate">Conectando la IA…</div>
    <button type="button" class="btn sm hbtn" id="installBtn" hidden>Instalar como app</button>
   </div>
   <nav class="tabs" id="tabs">
-   <a href="#inicio">Inicio</a><a href="#biblioteca">Biblioteca</a><a href="#crear">Crear contenido</a><a href="#reels">Reels</a><a href="#calendario">Calendario</a><a href="#resultados">Resultados</a><a href="#marca">Mi marca</a>
+   <a href="#inicio">Inicio</a><a href="#biblioteca">Biblioteca</a><a href="#crear">Crear contenido</a><a href="#reels">Reels</a><a href="#calendario">Calendario</a><a href="#resultados">Resultados</a><a href="#conexiones" class="nube">Conexiones</a><a href="#clientes" class="nube">Clientes</a><a href="#marca">Mi marca</a>
   </nav>
  </div>
 </header>
 
+<div class="auth" id="auth" hidden><form class="card" id="authForm" novalidate></form></div>
 <main class="wrap">
  <!-- INICIO -->
  <section class="view" id="v-inicio">
@@ -210,6 +222,7 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
      <label><input type="checkbox" value="instagram" checked> Instagram</label>
      <label><input type="checkbox" value="facebook" checked> Facebook</label>
      <label><input type="checkbox" value="tiktok"> TikTok</label>
+     <label class="nube"><input type="checkbox" value="whatsapp"> WhatsApp (promo)</label>
     </div>
     <label>Objetivo<select id="crGoal">
      <option>Vender más (pedidos por WhatsApp)</option><option>Presentar un producto nuevo</option><option>Promoción o descuento</option><option>Fecha especial (cumpleaños, día de la madre, Navidad)</option><option>Generar interacción y seguidores</option></select></label>
@@ -230,6 +243,7 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
      <div class="sec" style="margin:0"><h3>2. Guion y textos en pantalla</h3><button class="btn sm pri" id="rlAI">Escribir guion con IA</button></div>
      <div class="slides" id="rlSlides"></div>
      <label>Cierre (última pantalla)<input id="rlEnd" value="¡Hacé tu pedido!"></label>
+     <label>Música de fondo<select id="rlMus"><option value="">Sin música</option><option value="dulce" selected>Dulce y suave</option><option value="alegre">Alegre</option><option value="elegante">Elegante</option></select></label>
      <label>Segundos por toma<select id="rlDur"><option value="2">2 s</option><option value="2.5" selected>2,5 s</option><option value="3.5">3,5 s</option></select></label>
      <label>Texto para la publicación<textarea id="rlCap" placeholder="La IA lo completa con el guion"></textarea></label>
     </div>
@@ -273,6 +287,50 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
   </div>
  </section>
 
+ <!-- CONEXIONES -->
+ <section class="view" id="v-conexiones">
+  <div class="sec"><div><h2>Conexiones</h2><p class="mute">Conectá tus redes y Geo publica sola según el calendario, las 24 horas.</p></div></div>
+  <div class="two">
+   <div class="card form">
+    <h3>Instagram y Facebook</h3>
+    <p id="cxMetaEstado" class="mute"></p>
+    <label>Token de acceso de Meta<input type="password" id="cxMetaTok" autocomplete="off" placeholder="EAA…"></label>
+    <div id="cxPaginas" class="list"></div>
+    <div class="row"><button class="btn pri" id="cxMetaGo" type="button">Conectar</button></div>
+    <p class="note">El token se consigue en Meta for Developers (lo explica la guía, paso «Conectar Instagram y Facebook»). Se usa una sola vez y no se guarda: Geo guarda solo el permiso de tu página.</p>
+   </div>
+   <div class="card form">
+    <h3>WhatsApp Business</h3>
+    <p id="cxWaEstado" class="mute"></p>
+    <label>Identificador del número (Phone number ID)<input id="cxWaPhone" inputmode="numeric" autocomplete="off"></label>
+    <label>Token permanente<input type="password" id="cxWaTok" autocomplete="off"></label>
+    <div class="two"><label>Plantilla de promos<input id="cxWaPl" value="promo_semanal"></label><label>Idioma de la plantilla<input id="cxWaLang" value="es_AR"></label></div>
+    <div class="row"><button class="btn pri" id="cxWaGo" type="button">Conectar</button></div>
+    <p class="note" id="cxWebhook"></p>
+   </div>
+  </div>
+  <div class="card form" style="margin-top:20px">
+   <h3>Piloto automático</h3>
+   <div class="checks" id="ajChecks">
+    <label><input type="checkbox" data-aj="autopiloto"> Geo arma la semana sola</label>
+    <label><input type="checkbox" data-aj="aprobar"> Quiero aprobar antes de que publique</label>
+    <label><input type="checkbox" data-aj="promo_whatsapp"> Una promo semanal por WhatsApp</label>
+    <label><input type="checkbox" data-aj="link_whatsapp"> Enlace de WhatsApp en cada posteo</label>
+   </div>
+   <label>Zona horaria<select id="ajZona"><option value="America/Argentina/Buenos_Aires">Argentina</option><option value="America/Montevideo">Uruguay</option><option value="America/Santiago">Chile</option><option value="America/Asuncion">Paraguay</option><option value="America/Bogota">Colombia</option><option value="America/Lima">Perú</option><option value="America/Mexico_City">México</option><option value="Europe/Madrid">España</option></select></label>
+   <p class="note">Geo publica sola en Instagram, Facebook y WhatsApp. TikTok no permite publicar automáticamente desde apps nuevas: esas publicaciones te aparecen en «Para publicar hoy». Con «aprobar antes», lo que arma Geo queda como borrador hasta que lo pases a programado.</p>
+  </div>
+ </section>
+
+ <!-- CLIENTES -->
+ <section class="view" id="v-clientes">
+  <div class="sec"><div><h2>Clientes de WhatsApp</h2><p class="mute">Geo responde sola las consultas. Si escribís vos en una conversación, Geo se pausa con ese cliente.</p></div><button class="btn" id="ctAdd" type="button">Agregar cliente</button></div>
+  <div class="side">
+   <div class="card"><input id="ctBuscar" placeholder="Buscar por nombre o número" aria-label="Buscar cliente"><div class="list" id="ctList"></div></div>
+   <div class="card form" id="chat"><p class="mute">Elegí una conversación.</p></div>
+  </div>
+ </section>
+
  <!-- MARCA -->
  <section class="view" id="v-marca">
   <div class="sec"><div><h2>Mi marca</h2><p class="mute">La IA usa estos datos en cada texto, reel y respuesta.</p></div></div>
@@ -291,7 +349,7 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
    <div class="row"><button class="btn pri" type="submit">Guardar marca</button><span class="mute" id="brandMsg"></span></div>
   </form>
   <div class="two" style="margin-top:20px">
-   <form class="card form" id="keyForm">
+   <form class="card form local" id="keyForm">
     <h3>Inteligencia artificial</h3>
     <p class="mute">La app usa la IA de Claude con tu propia clave de Anthropic. Creala en console.anthropic.com → API Keys y pegala acá. Se guarda solo en este dispositivo.</p>
     <label>Clave de API<input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…"></label>
@@ -299,13 +357,21 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
     <p class="mute" id="keyMsg"></p>
     <p class="note">Cada uso de la IA se cobra en tu cuenta de Anthropic según lo que procese. Analizar una foto o escribir un posteo suele costar centavos de dólar.</p>
    </form>
-   <div class="card form">
+   <div class="card form local">
     <h3>Copia de seguridad</h3>
     <p class="mute">Tus fotos, publicaciones y resultados viven en este dispositivo. Guardá una copia de vez en cuando, o usala para pasar todo a otro teléfono o compu.</p>
     <div class="row"><button class="btn pri" type="button" id="bkOut">Descargar copia</button><button class="btn" type="button" id="bkIn">Restaurar copia</button></div>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
     <p class="mute" id="bkMsg"></p>
    </div>
+  </div>
+  <div class="card form nube" style="margin-top:20px">
+   <h3>Equipo y acceso</h3>
+   <p class="mute">Cada persona entra con su propio correo y contraseña. Para sumar a alguien, mandale la invitación: el enlace de la app y este código.</p>
+   <div class="row"><b id="eqCodigo" style="font-size:26px;letter-spacing:.12em"></b><button class="btn sm pri" id="eqCopy" type="button">Copiar invitación</button><button class="btn sm" id="eqNuevo" type="button">Cambiar código</button></div>
+   <div class="list" id="eqMiembros"></div>
+   <div id="eqNegocios"></div>
+   <div class="row"><span class="mute" id="eqYo"></span><button class="btn sm" id="eqSalir" type="button">Cerrar sesión</button></div>
   </div>
   <p class="note" id="storeNote"></p>
  </section>
@@ -316,6 +382,7 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
 
 <script type="module">
 import Anthropic from "./anthropic-sdk.js";
+import { createClient } from "./supabase.js";
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -325,7 +392,13 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dtl=d=>ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
 const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const NETS={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'};
+const NETS={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',whatsapp:'WhatsApp'};
+const CFG=window.GEO_CONFIG||{};const NUBE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+let sb=null,NEG=null,ROL='',YO=null,CON={},NEGDATA=null;
+let AJ={autopiloto:false,aprobar:false,promo_whatsapp:false,link_whatsapp:true,zona:'America/Argentina/Buenos_Aires'};
+const autoRed=r=>NUBE&&((r==='instagram'&&CON.meta_ok&&CON.ig_user_id)||(r==='facebook'&&CON.meta_ok)||(r==='whatsapp'&&CON.wa_ok));
+const waLink=()=>{const d=String(S.brand.wa||'').replace(/\D/g,'');return d.length>=8&&AJ.link_whatsapp!==false?'https://wa.me/'+d:''};
+const fullText=(texto,tags)=>[texto,waLink()?'📲 Pedidos por WhatsApp: '+waLink():'',(Array.isArray(tags)?tags.join(' '):tags)||''].filter(Boolean).join('\n\n');
 const fmtDate=s=>{const d=new Date(s);if(isNaN(d))return 'Sin fecha';return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()].slice(0,3)+' · '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const num=n=>Number(n||0).toLocaleString('es-AR');
 
@@ -390,7 +463,25 @@ function apiErr(e){
  if(!st)return{code:'offline',message:'no hay conexión a internet'};
  return{code:'api',message:(e.message||String(e)).slice(0,160)};
 }
+function conJSON(call){
+ call.json=async(input,opts)=>{
+  const r=await call(input+'\n\nRespondé únicamente con el JSON, sin texto antes ni después y sin bloques de código.',opts);
+  const t=r.text,i=t.indexOf('{'),j=t.lastIndexOf('}');
+  if(i<0||j<i)throw{code:'api',message:'la respuesta no vino en el formato esperado'};
+  try{return JSON.parse(t.slice(i,j+1))}catch(e){throw{code:'api',message:'la respuesta no vino en el formato esperado'}}
+ };
+ call.limits=async()=>({images:true});sample=call;imgOK=true;
+}
+async function fn(nombre,body){
+ const {data,error}=await sb.functions.invoke(nombre,{body});
+ if(error){let msg=error.message;try{const j=await error.context.json();msg=j.error||msg}catch(e){}throw{code:'api',message:msg}}
+ if(data&&data.error)throw{code:'api',message:data.error};
+ return data;
+}
 function initAI(){
+ if(NUBE){if(!sb){sample=null;return}
+  conJSON(async(input,opts={})=>{const images=[];for(const b of opts.images||[])images.push({type:b.type||'image/jpeg',data:await b64(b)});
+   const d=await fn('ia',{prompt:String(input),images,quick:opts.modelTier==='quick'});opts.onText&&opts.onText({text:d.text});return{text:d.text,truncated:false}});return}
  const k=getKey();if(!k){sample=null;return}
  const client=new Anthropic({apiKey:k,dangerouslyAllowBrowser:true});
  const call=async(input,opts={})=>{
@@ -424,7 +515,7 @@ let tT;
 function toast(msg,btn,fn){$('#toastTx').textContent=msg;const b=$('#toastBtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{fn&&fn();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),btn?7000:4000)}
 
 /* ---------- AI ---------- */
-function brandCtx(){const b=S.brand;return `Sos el community manager de "${b.nombre}", una pastelería${b.ciudad?' en '+b.ciudad:''}. Tono: ${b.tono}. Idioma: ${b.idioma}. Instagram: ${b.ig||'no indicado'}. WhatsApp para pedidos: ${b.wa||'no indicado'}. Productos estrella: ${b.productos||'no indicados'}. Datos a mencionar cuando corresponda: ${b.notas||'ninguno'}. No inventes precios, premios, ingredientes que no se ven ni datos que no te dieron. Hoy es ${DIAS[new Date().getDay()]} ${ymd(new Date())}.`}
+function brandCtx(){const b=S.brand;return `Sos Geo, el community manager de "${b.nombre}", una pastelería${b.ciudad?' en '+b.ciudad:''}. Tono: ${b.tono}. Idioma: ${b.idioma}. Instagram: ${b.ig||'no indicado'}. WhatsApp para pedidos: ${b.wa||'no indicado'}. Productos estrella: ${b.productos||'no indicados'}. Datos a mencionar cuando corresponda: ${b.notas||'ninguno'}. No inventes precios, premios, ingredientes que no se ven ni datos que no te dieron. Hoy es ${DIAS[new Date().getDay()]} ${ymd(new Date())}.`}
 function aiErr(e){const c=e&&e.code;if(c==='bad_key'||(!sample&&!c))return toast('Cargá una clave de IA válida en Mi marca','Ir',()=>location.hash='marca');toast(c==='rate_limited'?'La IA está ocupada, probá en un minuto.':c==='no_credit'?'Tu cuenta de Anthropic no tiene crédito.':c==='offline'?'Sin conexión: la IA necesita internet.':'La IA no pudo responder: '+(e.message||e))}
 async function aiJSON(prompt,images){
  if(!sample)throw {message:'falta configurar la IA en Mi marca'};
@@ -434,7 +525,7 @@ async function aiJSON(prompt,images){
 const blobCache=new Map();
 function loadEl(m){return new Promise((res,rej)=>{
  if(m.type==='video'){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.crossOrigin='anonymous';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('video'));v.src=murl(m);v.load()}
- else{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=murl(m)}})}
+ else{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=murl(m)}})}
 async function aiBlob(m){
  if(blobCache.has(m.id))return blobCache.get(m.id);
  const el=await loadEl(m);
@@ -496,7 +587,7 @@ function renderInicio(){
  $('#upcoming').innerHTML=up.length?up.map(postItem).join(''):`<div class="empty">Todavía no hay publicaciones programadas.<br>Subí fotos y tocá <b>Piloto automático</b>.</div>`;
  const pub=S.posts.filter(p=>p.estado==='publicado'),alc=pub.reduce((s,p)=>s+eng(p).a,0);
  $('#stats').innerHTML=[[S.media.length,'fotos y videos'],[S.posts.filter(p=>p.estado==='programado').length,'programadas'],[pub.length,'publicadas'],[num(alc),'personas alcanzadas']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
- const td=sorted().filter(p=>p.estado==='programado'&&String(p.fecha).slice(0,10)<=ymd(new Date()));
+ const td=sorted().filter(p=>p.estado==='programado'&&String(p.fecha).slice(0,10)<=ymd(new Date())&&!autoRed(p.red));
  $('#todayBox').hidden=!td.length;
  $('#today').innerHTML=td.map(p=>`<div class="piece n-${esc(p.red)}"><div class="row"><span class="net n-${esc(p.red)}"><i></i>${esc(NETS[p.red])}</span><span class="mute">${esc(fmtDate(p.fecha))}${p.fecha<now?' · ya es la hora':''}</span></div><div>${esc(p.texto)}</div><div class="tags">${esc((p.hashtags||[]).join(' '))}</div><div class="row"><button type="button" class="btn sm pri" data-copy="${esc(p.id)}">Copiar texto</button><button type="button" class="btn sm" data-dl="${esc(p.id)}">Descargar archivo</button><button type="button" class="btn sm" data-pub="${esc(p.id)}">Marcar publicada</button></div></div>`).join('');
 }
@@ -548,7 +639,7 @@ let dApp=null,notified=new Set();
 try{notified=new Set(JSON.parse(localStorage.getItem(LS+'-avisos')||'[]'))}catch(e){}
 function checkDue(){
  if(!dApp)return;const now=new Date(),ns=dtl(now),from=dtl(new Date(now.getTime()-15*60000));
- const due=S.posts.filter(p=>p.estado==='programado'&&p.fecha&&p.fecha<=ns);
+ const due=S.posts.filter(p=>p.estado==='programado'&&p.fecha&&p.fecha<=ns&&!autoRed(p.red));
  dApp.app.dock.setBadge(due.length?String(due.length):'').catch(()=>{});
  for(const p of due){if(p.fecha>=from&&!notified.has(p.id)){notified.add(p.id);
   dApp.notification.show({body:('Hora de publicar en '+NETS[p.red]+' ('+p.formato+'): '+p.texto).slice(0,300)}).catch(()=>{})}}
@@ -572,8 +663,8 @@ function setupApp(){
  appButton();checkDue();setInterval(checkDue,60000);
 }
 /* ---------- routing ---------- */
-const VIEWS=['inicio','biblioteca','crear','reels','calendario','resultados','marca'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
+const VIEWS=['inicio','biblioteca','crear','reels','calendario','resultados','conexiones','clientes','marca'];
+function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';if(!NUBE&&(v==='conexiones'||v==='clientes'))v='inicio';if(v==='clientes'&&NUBE&&NEG)cargarClientes();
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
  if(v!=='reels')stopPrev();}
@@ -583,7 +674,7 @@ addEventListener('hashchange',route);
 document.addEventListener('click',async e=>{
  const t=e.target.closest('[data-post],[data-copy],[data-dl],[data-pub],[data-rm],.thumb');if(!t)return;
  if(t.dataset.post)return openPost(t.dataset.post);
- if(t.dataset.copy){const p=S.posts.find(x=>x.id===t.dataset.copy);return copy(p.texto+'\n\n'+(p.hashtags||[]).join(' '))}
+ if(t.dataset.copy){const p=S.posts.find(x=>x.id===t.dataset.copy);return copy(fullText(p.texto,p.hashtags))}
  if(t.dataset.dl){const p=S.posts.find(x=>x.id===t.dataset.dl);for(const id of p.media||[])await saveMedia(media(id));return}
  if(t.dataset.pub){const p=S.posts.find(x=>x.id===t.dataset.pub);put('posts',{...p,estado:'publicado'});return toast('¡Listo! Cargá sus números en Resultados cuando los tengas.')}
  if(t.dataset.rm){rlPick=rlPick.filter(x=>x!==t.dataset.rm);renderPickers();renderSlides();return}
@@ -622,14 +713,15 @@ function openPost(id,draft){
  <div class="two"><label>Red<select name="red">${Object.entries(NETS).map(([k,v])=>`<option value="${k}"${p.red===k?' selected':''}>${v}</option>`).join('')}</select></label>
  <label>Formato<select name="formato">${['post','carrusel','reel','historia'].map(f=>`<option${p.formato===f?' selected':''}>${f}</option>`).join('')}</select></label>
  <label>Fecha y hora<input type="datetime-local" name="fecha" value="${esc(p.fecha)}"></label>
- <label>Estado<select name="estado">${['borrador','programado','publicado'].map(f=>`<option${p.estado===f?' selected':''}>${f}</option>`).join('')}</select></label></div>
+ <label>Estado<select name="estado">${[...new Set(['borrador','programado','publicado',p.estado||'borrador'])].map(f=>`<option${p.estado===f?' selected':''}>${f}</option>`).join('')}</select></label></div>
+ ${p.error?`<p class="err">No se pudo publicar: ${esc(p.error)}. Corregí lo necesario y volvé a ponerla en «programado».</p>`:''}${p.resultado&&/^https:\/\//.test(p.resultado.enlace||'')?`<p class="ok">Publicada por Geo · <a href="${esc(p.resultado.enlace)}" target="_blank" rel="noopener">ver publicación</a></p>`:''}${p.resultado&&p.resultado.whatsapp_enviados!=null?`<p class="ok">Enviada a ${esc(p.resultado.whatsapp_enviados)} clientes por WhatsApp</p>`:''}
  <label>Texto<textarea name="texto" rows="7">${esc(p.texto)}</textarea></label>
  <label>Hashtags<input name="hashtags" value="${esc((p.hashtags||[]).join(' '))}"></label>
  <fieldset style="border:1px solid var(--line);border-radius:14px"><legend class="mute">Resultados (cuando esté publicada)</legend><div class="metrics">${[['alcance','Alcance'],['likes','Me gusta'],['comentarios','Coment.'],['compartidos','Compart.'],['guardados','Guard.']].map(([k,l])=>`<label>${l}<input type="number" min="0" name="m_${k}" value="${esc(met[k]??'')}"></label>`).join('')}</div></fieldset>
  <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" type="button" id="pAI">Mejorar con IA</button><button class="btn" type="button" id="pCp">Copiar texto</button><button class="btn" type="button" id="pDl">Descargar archivo</button>${draft?'':'<button class="btn" type="button" id="pDel">Eliminar</button>'}<button class="btn" value="x">Cerrar</button></div>`;
  const read=()=>({...p,red:pf.elements.red.value,formato:pf.elements.formato.value,fecha:pf.elements.fecha.value,estado:pf.elements.estado.value,texto:pf.elements.texto.value,hashtags:pf.elements.hashtags.value.split(/\s+/).filter(Boolean),metricas:Object.fromEntries(['alcance','likes','comentarios','compartidos','guardados'].map(k=>[k,pf.elements['m_'+k].value===''?'':+pf.elements['m_'+k].value]))});
- pf.onsubmit=ev=>{if(ev.submitter&&ev.submitter.value==='save'){put('posts',read());toast('Publicación guardada')}};
- $('#pCp').onclick=()=>{const r=read();copy(r.texto+'\n\n'+r.hashtags.join(' '))};
+ pf.onsubmit=ev=>{if(ev.submitter&&ev.submitter.value==='save'){const r=read();if(r.estado==='programado')r.error=null;put('posts',r);toast(autoRed(r.red)&&r.estado==='programado'?'Guardada: Geo la publica sola a esa hora':'Publicación guardada')}};
+ $('#pCp').onclick=()=>{const r=read();copy(fullText(r.texto,r.hashtags))};
  $('#pDl').onclick=async()=>{for(const i of p.media||[])await saveMedia(media(i))};
  const pd=$('#pDel');if(pd)pd.onclick=()=>{dlg.close();del('posts',p.id);toast('Publicación eliminada','Deshacer',()=>put('posts',p))};
  $('#pAI').onclick=async ev=>{const b=ev.currentTarget,r=read();b.disabled=true;b.innerHTML='<span class="spin"></span> Mejorando…';
@@ -645,11 +737,11 @@ $('#crGo').onclick=async ev=>{
  const nets=[...document.querySelectorAll('#crNets input:checked')].map(i=>i.value);if(!nets.length)return toast('Elegí al menos una red');
  const b=ev.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Escribiendo…';
  try{
-  const r=await aiJSON(`${brandCtx()}\nProductos elegidos (las imágenes van adjuntas en el mismo orden):\n${mediaCtx(ms)}\nObjetivo: ${$('#crGoal').value}. Detalles: ${$('#crNotes').value||'ninguno'}.\nEscribí una publicación para cada red: ${nets.map(n=>NETS[n]).join(', ')}. Adaptá largo y estilo a cada red (Instagram: gancho + emojis moderados + CTA; Facebook: más informativo; TikTok: corto y con onda). Elegí el formato ideal (post, carrusel, reel o historia) y un día y horario sugeridos dentro de los próximos 7 días, en horarios de alto movimiento para pastelerías.\nRespondé solo con JSON: {"piezas":[{"red":"instagram|facebook|tiktok","formato":"post|carrusel|reel|historia","texto":"...","hashtags":["#..."],"fecha":"YYYY-MM-DDTHH:MM","porque":"una frase sobre la elección de horario y formato"}]}`,await blobs(ms));
+  const r=await aiJSON(`${brandCtx()}\nProductos elegidos (las imágenes van adjuntas en el mismo orden):\n${mediaCtx(ms)}\nObjetivo: ${$('#crGoal').value}. Detalles: ${$('#crNotes').value||'ninguno'}.\nEscribí una publicación para cada red: ${nets.map(n=>NETS[n]).join(', ')}. Adaptá largo y estilo a cada red (Instagram: gancho + emojis moderados + CTA; Facebook: más informativo; TikTok: corto y con onda; WhatsApp: promo breve de 2 o 3 frases, sin hashtags, para clientes que aceptaron recibir novedades). Elegí el formato ideal (post, carrusel, reel o historia) y un día y horario sugeridos dentro de los próximos 7 días, en horarios de alto movimiento para pastelerías.\nRespondé solo con JSON: {"piezas":[{"red":"instagram|facebook|tiktok|whatsapp","formato":"post|carrusel|reel|historia","texto":"...","hashtags":["#..."],"fecha":"YYYY-MM-DDTHH:MM","porque":"una frase sobre la elección de horario y formato"}]}`,await blobs(ms));
   const ps=(r.piezas||[]).filter(x=>NETS[x.red]);
   $('#crOut').innerHTML=ps.length?ps.map((x,i)=>`<div class="piece n-${esc(x.red)}" data-i="${i}"><div class="row"><span class="net n-${esc(x.red)}"><i></i>${esc(NETS[x.red])}</span><span class="badge">${esc(x.formato)}</span><span class="mute">${esc(x.porque||'')}</span></div><textarea aria-label="Texto">${esc(x.texto)}</textarea><input aria-label="Hashtags" value="${esc((x.hashtags||[]).join(' '))}"><div class="row"><input type="datetime-local" aria-label="Fecha" value="${esc(String(x.fecha||'').slice(0,16))}" style="width:auto"><button type="button" class="btn sm pri" data-sched="programado">Programar</button><button type="button" class="btn sm" data-sched="borrador">Guardar borrador</button><button type="button" class="btn sm" data-cp>Copiar</button></div></div>`).join(''):'<p class="mute">La IA no devolvió textos. Probá de nuevo.</p>';
   $('#crOut').onclick=e2=>{const pc=e2.target.closest('.piece');if(!pc)return;const x=ps[+pc.dataset.i],[ta,hs,dt]=pc.querySelectorAll('textarea,input');
-   if(e2.target.dataset.cp!==undefined)return copy(ta.value+'\n\n'+hs.value);
+   if(e2.target.dataset.cp!==undefined)return copy(fullText(ta.value,hs.value));
    const st=e2.target.dataset.sched;if(!st)return;
    put('posts',{id:uid(),red:x.red,formato:x.formato||'post',texto:ta.value,hashtags:hs.value.split(/\s+/).filter(Boolean),fecha:dt.value||dtl(new Date()),estado:st,media:ms.map(m=>m.id),ts:Date.now()});
    e2.target.textContent=st==='programado'?'Programada ✓':'Guardado ✓';e2.target.disabled=true};
@@ -665,7 +757,7 @@ async function autopilot(ev){
  const ya=sorted().filter(p=>p.fecha>=ymd(new Date())).map(p=>`${p.fecha} ${p.red} ${p.formato}`).join('\n')||'ninguna';
  b.disabled=true;const old=b.textContent;b.innerHTML='<span class="spin"></span> Planificando…';
  try{
-  const r=await aiJSON(`${brandCtx()}\nBiblioteca de productos disponibles:\n${mediaCtx(ms)}\nPublicaciones ya agendadas:\n${ya}\nArmá el plan de los próximos 7 días (empezando mañana) con ${n} publicaciones repartidas entre Instagram, Facebook y TikTok, sin chocar con lo ya agendado. Variá productos, formatos (post, carrusel, reel, historia) y objetivos (antojo, pedido por WhatsApp, detrás de escena, pregunta a la comunidad, fecha especial si hay alguna cerca). Usá horarios de alto movimiento para pastelerías. Usá solo ids de la biblioteca.\nRespondé solo con JSON: {"posts":[{"fecha":"YYYY-MM-DDTHH:MM","red":"instagram|facebook|tiktok","formato":"post|carrusel|reel|historia","media":["id"],"texto":"texto completo listo para publicar","hashtags":["#..."]}]}`);
+  const r=await aiJSON(`${brandCtx()}\nBiblioteca de productos disponibles:\n${mediaCtx(ms)}\nPublicaciones ya agendadas:\n${ya}\nArmá el plan de los próximos 7 días (empezando mañana) con ${n} publicaciones repartidas entre Instagram, Facebook y TikTok, sin chocar con lo ya agendado. Variá productos, formatos (post, carrusel, reel, historia) y objetivos (antojo, pedido por WhatsApp, detrás de escena, pregunta a la comunidad, fecha especial si hay alguna cerca). Usá horarios de alto movimiento para pastelerías. Usá solo ids de la biblioteca.\nRespondé solo con JSON: {"posts":[{"fecha":"YYYY-MM-DDTHH:MM","red":"instagram|facebook|tiktok|whatsapp","formato":"post|carrusel|reel|historia","media":["id"],"texto":"texto completo listo para publicar","hashtags":["#..."]}]}`);
   const ok=(r.posts||[]).filter(p=>NETS[p.red]&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(p.fecha||'')).map(p=>({id:uid(),red:p.red,formato:String(p.formato||'post'),fecha:p.fecha.slice(0,16),media:(p.media||[]).map(String).filter(media),texto:String(p.texto||''),hashtags:(p.hashtags||[]).map(String),estado:'programado',ts:Date.now()}));
   for(const p of ok)await put('posts',p);
   toast(ok.length?`Listo: ${ok.length} publicaciones programadas para esta semana.`:'La IA no devolvió un plan válido. Probá de nuevo.');
@@ -726,9 +818,31 @@ function frame(t){
 const logo=new Image();logo.src='logo.png';
 function idle(){cx.fillStyle='#00647b';cx.fillRect(0,0,W,H);if(logo.naturalWidth)cx.drawImage(logo,170,260,380,380);box('Elegí tomas y tocá «Ver vista previa»',H*.62,44,'#f8f1d6','#00647b',1)}
 logo.onload=()=>{if(!raf)idle()};
-function stopPrev(){cancelAnimationFrame(raf);raf=0;els.forEach(E=>E.video&&E.el.pause())}
-async function playPrev(){stopPrev();if(!rlPick.length)return toast('Elegí las tomas del reel');await document.fonts.load('58px Marcellus');if(!await prepEls())return toast('No se pudieron cargar las tomas');lastI=-1;const t0=performance.now();
- const loop=now=>{let t=(now-t0)/1000;const tot=els.length*+$('#rlDur').value+2.4;t=t%tot;if(t<.05)lastI=-1;frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+let actx=null,stopMus=()=>{};
+function audio(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume().catch(()=>{});return actx}
+// Música original generada en el momento: sin derechos de autor de terceros
+function musica(estilo,dur,dest){
+ if(!estilo||!(window.AudioContext||window.webkitAudioContext))return()=>{};
+ const ac=audio(),t0=ac.currentTime+.05,master=ac.createGain();
+ master.gain.setValueAtTime(0,t0);master.gain.linearRampToValueAtTime(.22,t0+.6);master.gain.setValueAtTime(.22,t0+Math.max(.7,dur-1.6));master.gain.linearRampToValueAtTime(0,t0+dur);
+ master.connect(ac.destination);if(dest)master.connect(dest);
+ const P={dulce:{bpm:84,prog:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]],wave:'triangle',vol:.06,beat:false},
+  alegre:{bpm:112,prog:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],wave:'square',vol:.022,beat:true},
+  elegante:{bpm:70,prog:[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67]],wave:'sine',vol:.07,beat:false}}[estilo]||null;
+ if(!P)return()=>{};
+ const hz=n=>440*2**((n-69)/12),b=60/P.bpm,nodos=[];
+ const nota=(n,t,len,vol,tipo)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.05);nodos.push(o)};
+ const bombo=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.25);nodos.push(o)};
+ for(let c=0,t=t0;t<t0+dur;c++,t+=b*4){const ac2=P.prog[c%P.prog.length];
+  ac2.forEach(n=>nota(n-12,t,b*4,.045,'sine'));
+  for(let i=0;i<8;i++){const tt=t+i*b/2;if(tt>t0+dur)break;nota(ac2[(i*(i%3?1:2))%ac2.length]+12,tt,b*.9,P.vol,P.wave)}
+  nota(ac2[0]-24,t,b*2,.12,'sine');nota(ac2[0]-24,t+b*2,b*2,.1,'sine');
+  if(P.beat)for(let i=0;i<4;i++)bombo(t+i*b)}
+ return()=>{try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime)}catch(e){}nodos.forEach(o=>{try{o.stop()}catch(e){}});try{master.disconnect()}catch(e){}};
+}
+function stopPrev(){cancelAnimationFrame(raf);raf=0;els.forEach(E=>E.video&&E.el.pause());stopMus();stopMus=()=>{}}
+async function playPrev(){stopPrev();if(!rlPick.length)return toast('Elegí las tomas del reel');await document.fonts.load('58px Marcellus');if(!await prepEls())return toast('No se pudieron cargar las tomas');lastI=-1;const t0=performance.now();let vuelta=-1;
+ const loop=now=>{let t=(now-t0)/1000;const tot=els.length*+$('#rlDur').value+2.4;const v=Math.floor(t/tot);if(v!==vuelta){vuelta=v;stopMus();stopMus=musica($('#rlMus').value,tot)}t=t%tot;if(t<.05)lastI=-1;frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
 $('#rlPlay').onclick=playPrev;
 let reelBlob=null;
 $('#rlRec').onclick=async ev=>{
@@ -736,8 +850,12 @@ $('#rlRec').onclick=async ev=>{
  if(!window.MediaRecorder||!cv.captureStream)return toast('Este navegador no puede grabar video. Probá con Chrome o Safari actualizados.');
  const b=ev.currentTarget;b.disabled=true;stopPrev();await document.fonts.load('58px Marcellus');
  if(!await prepEls()){b.disabled=false;return toast('No se pudieron cargar las tomas')}
- const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
- const rec=new MediaRecorder(cv.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:6e6}:{});const ch=[];
+ const est=$('#rlMus').value,tot0=els.length*+$('#rlDur').value+2.4;
+ const pistas=[...cv.captureStream(30).getVideoTracks()];
+ if(est&&(window.AudioContext||window.webkitAudioContext)){const dest=audio().createMediaStreamDestination();stopMus=musica(est,tot0,dest);pistas.push(...dest.stream.getAudioTracks())}
+ const tipos=est?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']:['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+ const mt=tipos.find(t=>MediaRecorder.isTypeSupported(t))||'';
+ const rec=new MediaRecorder(new MediaStream(pistas),mt?{mimeType:mt,videoBitsPerSecond:6e6}:{});const ch=[];
  rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
  const done=new Promise(r=>rec.onstop=r);rec.start(250);lastI=-1;
  const t0=performance.now();
@@ -745,7 +863,7 @@ $('#rlRec').onclick=async ev=>{
  rec.stop();await done;stopPrev();
  reelBlob=new Blob(ch,{type:(mt||'video/webm').split(';')[0]});
  const v=$('#rlVideo');v.src=URL.createObjectURL(reelBlob);$('#rlDone').hidden=false;
- $('#rlMsg').textContent='Video listo · '+(reelBlob.size/1048576).toFixed(1).replace('.',',')+' MB';b.disabled=false;
+ $('#rlMsg').textContent='Video listo · '+(reelBlob.size/1048576).toFixed(1).replace('.',',')+' MB'+(reelBlob.type.includes('mp4')?'':' · ojo: este navegador lo grabó en WebM, que Instagram no acepta. Grabalo desde Chrome actualizado o Safari para obtener MP4.');b.disabled=false;
 };
 $('#rlSave').onclick=()=>reelBlob&&saveFile('reel-geolefantina.'+(reelBlob.type.includes('mp4')?'mp4':'webm'),reelBlob);
 $('#rlLib').onclick=async()=>{
@@ -801,10 +919,192 @@ $('#bkFile').onchange=async()=>{const f=$('#bkFile').files[0];$('#bkFile').value
   m.textContent='Copia restaurada: '+(j.media||[]).length+' archivos y '+(j.posts||[]).length+' publicaciones.'}
  catch(e){m.textContent='Ese archivo no es una copia válida de Geolefantina.'}};
 
+/* ---------- nube (Supabase): cuentas, equipo, conexiones, clientes ---------- */
+function mkDbNube(){
+ return{
+  doc(path){const [col,id]=path.split('/');return{
+   async set(o){
+    if(col==='settings'){const {error}=await sb.from('negocios').update({marca:o}).eq('id',NEG);if(error)throw error;return}
+    const data={...o};if(col==='posts'){try{data.publicar_en=o.fecha?new Date(o.fecha).toISOString():null}catch(e){data.publicar_en=null}}
+    const row={negocio_id:NEG,id,data};if(col==='media')row.path=o.assetId||null;
+    const {error}=await sb.from(col).upsert(row);if(error)throw error},
+   async delete(){const {error}=await sb.from(col).delete().eq('negocio_id',NEG).eq('id',id);if(error)throw error},
+   onSnapshot(cb){sb.from('negocios').select('marca').eq('id',NEG).single().then(({data})=>{const m=data&&data.marca;cb({exists:!!(m&&Object.keys(m).length),data:()=>m})});return()=>{}}}},
+  collection(col){return{onSnapshot(cb){
+   const load=async()=>{const {data,error}=await sb.from(col).select('data').eq('negocio_id',NEG);if(!error)cb({docs:data.map(r=>({data:()=>r.data}))})};
+   load();let t;sb.channel('rt-'+col).on('postgres_changes',{event:'*',schema:'public',table:col,filter:'negocio_id=eq.'+NEG},()=>{clearTimeout(t);t=setTimeout(load,400)}).subscribe();
+   return()=>{}}}}
+ };
+}
+const assetsNube={async upload(b){
+ const ext=((b.type||'').split('/')[1]||'bin').split(';')[0].replace(/[^a-z0-9]/gi,'');
+ const path=NEG+'/'+uid()+'.'+ext;
+ const {error}=await sb.storage.from('media').upload(path,b,{contentType:b.type||'application/octet-stream',upsert:false});
+ if(error)throw error;blobUrl.set(path,URL.createObjectURL(b));return{id:path}}};
+async function firmar(lista){
+ const faltan=lista.filter(m=>m.assetId&&!blobUrl.has(m.assetId)).map(m=>m.assetId);if(!faltan.length)return;
+ const {data}=await sb.storage.from('media').createSignedUrls(faltan,7*86400);(data||[]).forEach(x=>{if(x.signedUrl)blobUrl.set(x.path,x.signedUrl)});
+}
+const ERR_AUTH={'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta: entrá con tu contraseña.','Email not confirmed':'Todavía no confirmaste tu correo: revisá tu bandeja de entrada.'};
+const authMsg=e=>ERR_AUTH[e&&e.message]||(e&&e.message)||'Algo salió mal, probá de nuevo.';
+function showAuth(modo,aviso=''){
+ const f=$('#authForm');$('#auth').hidden=false;
+ const cab=`<img class="logo2" src="logo.png" alt="Geolefantina"><h2 style="text-align:center">${{entrar:'Entrá a Geo',registro:'Creá tu cuenta',negocio:'Tu negocio',nueva:'Nueva contraseña',olvido:'Recuperar contraseña'}[modo]}</h2>`;
+ const pie=`<p class="err" id="auErr" role="alert"></p><p class="mute" id="auOk">${esc(aviso)}</p>`;
+ if(modo==='entrar'||modo==='registro')f.innerHTML=cab+`<label>Correo<input type="email" name="email" autocomplete="email" required></label>
+  <label>Contraseña<input type="password" name="pass" autocomplete="${modo==='entrar'?'current-password':'new-password'}" minlength="8" required></label>
+  ${modo==='registro'?'<label>Repetí la contraseña<input type="password" name="pass2" autocomplete="new-password" minlength="8" required></label>':''}
+  <button class="btn pri" value="go">${modo==='entrar'?'Entrar':'Crear cuenta'}</button>
+  <button class="btn" type="button" data-m="${modo==='entrar'?'registro':'entrar'}">${modo==='entrar'?'Crear una cuenta nueva':'Ya tengo cuenta'}</button>
+  ${modo==='entrar'?'<button class="btn" type="button" data-m="olvido" style="border:0">Olvidé mi contraseña</button>':''}`+pie;
+ else if(modo==='olvido')f.innerHTML=cab+`<label>Correo<input type="email" name="email" autocomplete="email" required></label><button class="btn pri" value="go">Mandarme el enlace</button><button class="btn" type="button" data-m="entrar">Volver</button>`+pie;
+ else if(modo==='nueva')f.innerHTML=cab+`<label>Contraseña nueva<input type="password" name="pass" autocomplete="new-password" minlength="8" required></label><button class="btn pri" value="go">Guardar</button>`+pie;
+ else f.innerHTML=cab+`<p class="mute">Creá el espacio de tu negocio, o sumate al de otra persona con el código que te pasó.</p>
+  <label>Nombre del negocio<input name="nombre" placeholder="Ej.: Geolefantina"></label><button class="btn pri" type="button" id="auCrear">Crear mi negocio</button>
+  <label>Código de invitación<input name="codigo" autocomplete="off" placeholder="Ej.: 3fa9c1b2d4"></label><button class="btn" type="button" id="auUnir">Unirme con el código</button>
+  <button class="btn" type="button" id="auSalir" style="border:0">Cerrar sesión</button>`+pie;
+ const err=m=>{$('#auErr').textContent=m};
+ f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showAuth(b.dataset.m));
+ f.onsubmit=async e=>{e.preventDefault();err('');const el=f.elements,btn=f.querySelector('.btn.pri');btn.disabled=true;
+  try{
+   if(modo==='entrar'){const {data,error}=await sb.auth.signInWithPassword({email:el.email.value.trim(),password:el.pass.value});if(error)throw error;await entrarNegocio(data.user)}
+   else if(modo==='registro'){if(el.pass.value.length<8)throw{message:'La contraseña tiene que tener al menos 8 caracteres.'};if(el.pass.value!==el.pass2.value)throw{message:'Las contraseñas no coinciden.'};
+    const {data,error}=await sb.auth.signUp({email:el.email.value.trim(),password:el.pass.value,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+    if(data.session)await entrarNegocio(data.user);else showAuth('entrar','Te mandamos un correo para confirmar tu cuenta. Confirmalo y después entrá.')}
+   else if(modo==='olvido'){const {error}=await sb.auth.resetPasswordForEmail(el.email.value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;$('#auOk').textContent='Si ese correo tiene cuenta, te llega un enlace para crear una contraseña nueva.'}
+   else if(modo==='nueva'){if(el.pass.value.length<8)throw{message:'La contraseña tiene que tener al menos 8 caracteres.'};const {data,error}=await sb.auth.updateUser({password:el.pass.value});if(error)throw error;await entrarNegocio(data.user)}
+  }catch(x){err(authMsg(x))}
+  btn.disabled=false};
+ const cr=$('#auCrear');if(cr){
+  cr.onclick=async()=>{const n=f.elements.nombre.value.trim();if(!n)return err('Escribí el nombre del negocio.');const {data,error}=await sb.rpc('crear_negocio',{p_nombre:n});if(error)return err(authMsg(error));try{localStorage.setItem('geo-negocio',data)}catch(e){}await entrarNegocio(YO)};
+  $('#auUnir').onclick=async()=>{const c=f.elements.codigo.value.trim();if(!c)return err('Escribí el código.');const {data,error}=await sb.rpc('unirse',{p_codigo:c});if(error)return err(/inv/i.test(error.message)?'Ese código no existe. Pedile el código actual a quien te invitó.':authMsg(error));try{localStorage.setItem('geo-negocio',data)}catch(e){}await entrarNegocio(YO)};
+  $('#auSalir').onclick=()=>sb.auth.signOut()}
+ const first=f.querySelector('input');if(first)setTimeout(()=>first.focus(),50);
+}
+async function entrarNegocio(user){
+ YO=user;const {data}=await sb.from('miembros').select('negocio_id,rol').eq('user_id',user.id);
+ if(!data||!data.length)return showAuth('negocio');
+ let pref='';try{pref=localStorage.getItem('geo-negocio')||''}catch(e){}
+ const m=data.find(x=>x.negocio_id===pref)||data[0];NEG=m.negocio_id;ROL=m.rol;
+ $('#auth').hidden=true;await arrancarNube(data);
+}
+let nubeLista=false;
+async function arrancarNube(mios){
+ if(nubeLista)return;nubeLista=true;
+ assets=assetsNube;dl=dlLocal;db=mkDbNube();initAI();
+ const {data:n}=await sb.from('negocios').select('*').eq('id',NEG).single();NEGDATA=n;
+ AJ={...AJ,...(n.ajustes||{})};Object.assign(S.brand,n.marca||{});if(!S.brand.nombre)S.brand.nombre=n.nombre;
+ $('#aistate').innerHTML='IA <b>activa</b> · '+esc(n.nombre);
+ db.collection('media').onSnapshot(async sn=>{const l=sn.docs.map(x=>({...x.data()}));await firmar(l);S.media=l;render()});
+ db.collection('posts').onSnapshot(sn=>{S.posts=sn.docs.map(x=>({...x.data()}));render()});
+ const cargarCon=async()=>{const {data}=await sb.from('conexiones').select('*').eq('negocio_id',NEG).maybeSingle();CON=data||{};renderConexiones();render()};
+ cargarCon();sb.channel('rt-con').on('postgres_changes',{event:'*',schema:'public',table:'conexiones',filter:'negocio_id=eq.'+NEG},cargarCon).subscribe();
+ let tc;sb.channel('rt-wa').on('postgres_changes',{event:'*',schema:'public',table:'mensajes',filter:'negocio_id=eq.'+NEG},()=>{clearTimeout(tc);tc=setTimeout(()=>{if(location.hash==='#clientes')cargarClientes()},500)})
+  .on('postgres_changes',{event:'*',schema:'public',table:'contactos',filter:'negocio_id=eq.'+NEG},()=>{clearTimeout(tc);tc=setTimeout(()=>{if(location.hash==='#clientes')cargarClientes()},500)}).subscribe();
+ renderAjustes();renderEquipo(mios);
+ $('#storeNote').textContent='Todo se guarda en la nube de Geo y lo ve todo tu equipo, desde cualquier dispositivo.';
+ setupApp();route();
+}
+function renderConexiones(){
+ $('#cxMetaEstado').innerHTML=CON.meta_ok?`<span class="ok">Conectado</span> · Página: ${esc(CON.meta_page_nombre)}${CON.ig_usuario?' · Instagram: @'+esc(CON.ig_usuario):' · <b>Sin Instagram profesional vinculado</b>'}`:'Sin conectar.';
+ $('#cxWaEstado').innerHTML=CON.wa_ok?`<span class="ok">Conectado</span> · Número: ${esc(CON.wa_numero||CON.wa_phone_id)}`:'Sin conectar.';
+ if(CON.wa_plantilla&&document.activeElement!==$('#cxWaPl'))$('#cxWaPl').value=CON.wa_plantilla;
+ if(CON.wa_idioma&&document.activeElement!==$('#cxWaLang'))$('#cxWaLang').value=CON.wa_idioma;
+ $('#cxWebhook').textContent='Dirección para el webhook de WhatsApp en Meta: '+CFG.supabaseUrl.replace(/\/$/,'')+'/functions/v1/whatsapp';
+}
+let metaTok='';
+async function conectarMeta(pageId){
+ const b=$('#cxMetaGo');b.disabled=true;$('#cxPaginas').innerHTML='';
+ try{const r=await fn('meta-conectar',{negocio_id:NEG,user_token:metaTok,page_id:pageId||undefined});
+  if(r.elegir){$('#cxPaginas').innerHTML='<p class="mute">Elegí la página de tu negocio:</p>'+r.elegir.map(x=>`<button type="button" class="item" data-pg="${esc(x.id)}"><span><span class="t">${esc(x.nombre)}</span><span class="s">${x.instagram?'Instagram: @'+esc(x.instagram):'Sin Instagram vinculado'}</span></span></button>`).join('');
+   $('#cxPaginas').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>conectarMeta(x.dataset.pg))}
+  else{toast('Listo: Geo ya puede publicar en '+(r.instagram?'Instagram y ':'')+'Facebook');metaTok='';$('#cxMetaTok').value=''}
+ }catch(e){toast('No se pudo conectar: '+(e.message||e))}
+ b.disabled=false;
+}
+$('#cxMetaGo').onclick=()=>{metaTok=$('#cxMetaTok').value.trim();if(!metaTok)return toast('Pegá el token de Meta');conectarMeta()};
+$('#cxWaGo').onclick=async ev=>{const b=ev.currentTarget;const phone=$('#cxWaPhone').value.trim(),token=$('#cxWaTok').value.trim();
+ if(!phone||!token)return toast('Completá el identificador del número y el token');b.disabled=true;
+ try{const r=await fn('wa-conectar',{negocio_id:NEG,phone_id:phone,token,plantilla:$('#cxWaPl').value.trim(),idioma:$('#cxWaLang').value.trim()});toast('WhatsApp conectado: '+(r.numero||''));$('#cxWaTok').value=''}
+ catch(e){toast('No se pudo conectar: '+(e.message||e))}b.disabled=false};
+function renderAjustes(){document.querySelectorAll('#ajChecks [data-aj]').forEach(i=>i.checked=!!AJ[i.dataset.aj]);$('#ajZona').value=AJ.zona||'America/Argentina/Buenos_Aires'}
+async function guardarAjustes(){const {error}=await sb.from('negocios').update({ajustes:AJ}).eq('id',NEG);if(error)toast('No se pudo guardar el ajuste');else{toast('Ajuste guardado');render()}}
+$('#ajChecks').addEventListener('change',e=>{const k=e.target.dataset.aj;if(!k)return;AJ[k]=e.target.checked;guardarAjustes()});
+$('#ajZona').onchange=()=>{AJ.zona=$('#ajZona').value;guardarAjustes()};
+async function renderEquipo(mios){
+ const {data:n}=await sb.from('negocios').select('codigo,nombre').eq('id',NEG).single();
+ $('#eqCodigo').textContent=n?n.codigo:'';$('#eqNuevo').hidden=ROL!=='duenio';
+ const {data:ms}=await sb.from('miembros').select('user_id,email,rol').eq('negocio_id',NEG);
+ $('#eqMiembros').innerHTML=(ms||[]).map(m=>`<div class="item" style="cursor:default"><span><span class="t">${esc(m.email||'Sin correo')}</span><span class="s">${m.rol==='duenio'?'Dueño/a':'Equipo'}${m.user_id===YO.id?' · vos':''}</span></span>${ROL==='duenio'&&m.user_id!==YO.id?`<button type="button" class="btn sm" data-quitar="${esc(m.user_id)}" style="margin-left:auto">Quitar</button>`:''}</div>`).join('');
+ $('#eqMiembros').querySelectorAll('[data-quitar]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('miembros').delete().eq('negocio_id',NEG).eq('user_id',b.dataset.quitar);if(error)toast('No se pudo quitar');else renderEquipo(mios)});
+ $('#eqYo').textContent='Entraste como '+(YO.email||'');
+ if(mios&&mios.length>1){const {data:ns}=await sb.from('negocios').select('id,nombre').in('id',mios.map(x=>x.negocio_id));
+  $('#eqNegocios').innerHTML='<p class="mute">Tus otros negocios:</p>'+(ns||[]).filter(x=>x.id!==NEG).map(x=>`<button type="button" class="btn sm" data-neg="${esc(x.id)}">${esc(x.nombre)}</button>`).join(' ');
+  $('#eqNegocios').querySelectorAll('[data-neg]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('geo-negocio',b.dataset.neg)}catch(e){}location.reload()})}
+}
+$('#eqCopy').onclick=()=>copy(`Te invito a usar Geo, el community manager de ${S.brand.nombre||'la pastelería'}. Entrá a ${location.origin+location.pathname}, creá tu usuario y contraseña, y cuando te lo pida usá el código ${$('#eqCodigo').textContent}.`);
+$('#eqNuevo').onclick=async()=>{const {data,error}=await sb.rpc('nuevo_codigo',{n:NEG});if(error)return toast('No se pudo cambiar el código');$('#eqCodigo').textContent=data;toast('Código nuevo: el anterior ya no sirve para entrar')};
+$('#eqSalir').onclick=()=>sb.auth.signOut();
+
+/* clientes de WhatsApp */
+let CT=[],ctSel=null;
+const tel=t=>'+'+String(t).replace(/\D/g,'');
+async function cargarClientes(){
+ const {data}=await sb.from('contactos').select('*').eq('negocio_id',NEG).order('ultimo_mensaje',{ascending:false,nullsFirst:false}).limit(500);
+ CT=data||[];renderClientes();if(ctSel)abrirChat(ctSel,true);
+}
+function renderClientes(){
+ const q=$('#ctBuscar').value.trim().toLowerCase();
+ const l=CT.filter(c=>!q||(c.nombre||'').toLowerCase().includes(q)||c.telefono.includes(q.replace(/\D/g,'')||'¬'));
+ $('#ctList').innerHTML=l.length?l.map(c=>`<button type="button" class="item" data-ct="${esc(c.telefono)}"${c.telefono===ctSel?' aria-current="true" style="outline:3px solid var(--rasp)"':''}><span><span class="t">${esc(c.nombre||tel(c.telefono))}</span><span class="s">${esc(tel(c.telefono))}${c.acepta_promos?' · recibe promos':''}${c.pausado?' · Geo en pausa':''}</span></span></button>`).join(''):`<div class="empty">${CON.wa_ok?'Todavía no te escribió nadie.':'Conectá WhatsApp en Conexiones para que Geo atienda a tus clientes.'}</div>`;
+}
+$('#ctBuscar').oninput=renderClientes;
+$('#ctList').onclick=e=>{const b=e.target.closest('[data-ct]');if(b)abrirChat(b.dataset.ct)};
+async function abrirChat(t,silencio){
+ ctSel=t;const c=CT.find(x=>x.telefono===t);if(!c)return;if(!silencio)renderClientes();
+ const {data:ms}=await sb.from('mensajes').select('rol,texto,created_at').eq('negocio_id',NEG).eq('telefono',t).order('created_at',{ascending:false}).limit(150);
+ const abierta=c.ultimo_mensaje&&Date.now()-new Date(c.ultimo_mensaje).getTime()<24*3600e3;
+ const ch=$('#chat'),borrador=$('#chTxt')?$('#chTxt').value:'';
+ ch.innerHTML=`<h3>${esc(c.nombre||tel(t))}</h3><p class="mute">${esc(tel(t))}</p>
+  <div class="checks"><label><input type="checkbox" id="chGeo"${c.pausado?'':' checked'}> Geo responde</label><label><input type="checkbox" id="chPromo"${c.acepta_promos?' checked':''}> Recibe promos</label></div>
+  <div class="chatlog" id="chLog">${(ms||[]).reverse().map(m=>`<div class="msg ${esc(m.rol)}"><small>${m.rol==='cliente'?'Cliente':m.rol==='geo'?'Geo':'Equipo'} · ${esc(fmtDate(new Date(m.created_at)))}</small>${esc(m.texto)}</div>`).join('')||'<p class="mute">Sin mensajes todavía.</p>'}</div>
+  ${abierta?'<label>Responder como equipo<textarea id="chTxt" style="min-height:80px"></textarea></label><div class="row"><button type="button" class="btn pri" id="chEnviar">Enviar</button></div>':'<p class="note">WhatsApp solo deja escribirle a un cliente dentro de las 24 horas de su último mensaje. Fuera de ese plazo, solo le llegan las promos si las aceptó.</p>'}`;
+ if($('#chTxt'))$('#chTxt').value=borrador;
+ const log=$('#chLog');log.scrollTop=log.scrollHeight;
+ $('#chGeo').onchange=async e=>{await sb.from('contactos').update({pausado:!e.target.checked}).eq('negocio_id',NEG).eq('telefono',t);toast(e.target.checked?'Geo vuelve a responderle':'Geo en pausa con este cliente')};
+ $('#chPromo').onchange=async e=>{if(e.target.checked&&!c.acepta_promos){e.target.checked=false;return confirmarPromo(t)}await sb.from('contactos').update({acepta_promos:false}).eq('negocio_id',NEG).eq('telefono',t)};
+ const env=$('#chEnviar');if(env)env.onclick=async()=>{const txt=$('#chTxt').value.trim();if(!txt)return;env.disabled=true;try{await fn('wa-enviar',{negocio_id:NEG,telefono:t,texto:txt});$('#chTxt').value='';cargarClientes()}catch(x){toast('No se envió: '+(x.message||x))}env.disabled=false};
+}
+function confirmarPromo(t){
+ pf.innerHTML=`<h3>¿Este cliente aceptó recibir promos?</h3><p>WhatsApp solo permite mandar promociones a quien dio su permiso. Si las recibe sin haberlas pedido y te reporta, Meta puede bloquear tu número.</p>
+  <div class="row"><button class="btn pri" value="si">Sí, me lo pidió</button><button class="btn" value="no">Cancelar</button></div>`;
+ pf.onsubmit=async ev=>{if(ev.submitter&&ev.submitter.value==='si'){await sb.from('contactos').update({acepta_promos:true}).eq('negocio_id',NEG).eq('telefono',t);cargarClientes()}};dlg.showModal();
+}
+$('#ctAdd').onclick=()=>{
+ pf.innerHTML=`<h3>Agregar cliente</h3><label>Número de WhatsApp, con código de país<input name="tel" inputmode="tel" placeholder="54 9 11 5555 1234" required></label><label>Nombre<input name="nom"></label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="ok" style="width:20px;height:20px"> Me dio permiso para mandarle promos por WhatsApp</label>
+  <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" value="x" formnovalidate>Cancelar</button></div>`;
+ pf.onsubmit=async ev=>{if(!ev.submitter||ev.submitter.value!=='save')return;const t=pf.elements.tel.value.replace(/\D/g,'');if(t.length<8){ev.preventDefault();return toast('Revisá el número')}
+  const {error}=await sb.from('contactos').upsert({negocio_id:NEG,telefono:t,nombre:pf.elements.nom.value.trim()||null,acepta_promos:pf.elements.ok.checked});if(error)toast('No se pudo guardar');else cargarClientes()};
+ dlg.showModal();
+};
+
+async function bootNube(){
+ document.body.classList.add('en-nube');
+ sb=createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')location.reload();if(ev==='PASSWORD_RECOVERY')showAuth('nueva')});
+ const {data:{session}}=await sb.auth.getSession();
+ if(location.hash.includes('type=recovery'))return showAuth('nueva');
+ if(!session)return showAuth('entrar');
+ await entrarNegocio(session.user);
+}
+
 /* ---------- boot ---------- */
 route();idle();
 initAI();aiState();
 (async()=>{
+ if(NUBE)return bootNube().catch(e=>{console.error(e);toast('No se pudo conectar con el servidor de Geo')});
  try{idb=await idbOpen()}catch(e){lsLoad();render();$('#storeNote').textContent='Este navegador no permite guardar archivos: las fotos se pierden al cerrar la app.';setupApp();return}
  assets=assetsLocal;dl=dlLocal;db=mkDb();
  const keys=await idbKeys('blobs');

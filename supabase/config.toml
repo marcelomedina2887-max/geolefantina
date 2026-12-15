@@ -1,0 +1,24 @@
+# Configuración de las funciones de Geo (Supabase Edge Functions)
+
+[functions.ia]
+verify_jwt = true
+
+[functions.meta-conectar]
+verify_jwt = true
+
+[functions.wa-conectar]
+verify_jwt = true
+
+[functions.wa-enviar]
+verify_jwt = true
+
+# Las llama el programador de tareas, con su propia clave (x-cron-secret)
+[functions.publicar]
+verify_jwt = false
+
+[functions.planificar]
+verify_jwt = false
+
+# La llama Meta (WhatsApp) y se valida con la firma de Meta
+[functions.whatsapp]
+verify_jwt = false
