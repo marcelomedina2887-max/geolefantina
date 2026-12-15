@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geolefantina</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00647b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geolefantina">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ea,#03222a);--ink:light-dark(#0d2c35,#f6efd4);--mute:light-dark(#4f6a70,#a9c6ca);
+--card:light-dark(#ffffff,#072f39);--soft:light-dark(#e3efed,#0b3b47);--line:light-dark(#cde2e0,#1b5060);
+--choc:#00647b;--deep:#004a5b;--rasp:light-dark(#00647b,#5fc2d2);--on:light-dark(#fff,#03222a);--rasp2:light-dark(#00586c,#7fd3df);--cream:#f8f1d6;--honey:#e3a43a;
+--ig:#e0336f;--fb:#3b5bdb;--tt:light-dark(#111,#e9e9e9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+a{color:var(--rasp2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+pre,.scroll{overflow-x:auto}
+header{background:var(--choc);color:var(--cream)}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0 8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px var(--cream)}
+.logo h1{font-size:clamp(28px,4.6vw,42px);font-weight:400;color:var(--cream)}
+.logo small{display:block;font:26px/1.1 'Great Vibes',cursive;color:#f8f1d6cc}
+.aistate{margin-left:auto;font-size:14px;padding:6px 12px;border-radius:99px;background:#ffffff14}
+.hbtn{background:var(--cream);color:#004a5b;border-color:var(--cream)}
+.aistate b{color:var(--honey)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0 0}
+nav.tabs a{flex:none;color:#d9ecea;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:14px 14px 0 0;min-height:44px}
+nav.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+nav.tabs a:focus-visible{outline:3px solid var(--honey)}
+main{padding:26px 0 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:700 15px Nunito,sans-serif;border:2px solid var(--rasp);background:transparent;color:var(--rasp2);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--rasp);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.12)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.mute{color:var(--mute);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.drop{position:relative;background:var(--deep);color:var(--cream);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:center;min-height:360px;cursor:pointer;border:3px dashed transparent}
+.drop.over{border-color:var(--cream);background:var(--choc)}
+.drop h2{font-size:clamp(30px,4.6vw,48px);font-weight:400}
+.drop p{font-size:17px;margin:12px 0 18px;max-width:34ch}
+.drop .btn{background:var(--cream);color:var(--deep);border-color:var(--cream)}
+.drop svg{width:100%;height:auto;max-height:300px}
+@media(max-width:560px){.drop{grid-template-columns:minmax(0,1fr)}.drop svg{max-height:180px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--soft);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font:800 34px Nunito,sans-serif;color:var(--rasp2);line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--soft);cursor:pointer;border:0;color:inherit;font:inherit;text-align:left;width:100%}
+.item img,.item video,.item .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--line)}
+.item .t{font-weight:700}
+.item .s{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.net{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
+.net i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.n-instagram i{background:var(--ig)}.n-facebook i{background:var(--fb)}.n-tiktok i{background:var(--tt)}
+.badge{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--line)}
+.b-programado{background:#f6d48f;color:#3b2a00}.b-publicado{background:#bfe8c9;color:#0d3b1a}.b-borrador{background:var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.thumb{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:2px solid var(--line);padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.thumb.sel{border-color:var(--rasp);box-shadow:0 0 0 3px var(--rasp)}
+.thumb img,.thumb video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
+.thumb .cap{padding:8px 10px;font-size:13px}
+.thumb .cap b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb .ord{position:absolute;top:8px;left:8px;background:var(--honey);color:#03222a;font:800 16px Nunito;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.thumb .vid{position:absolute;top:8px;right:8px;background:#000a;color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.side{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.two,.side{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:12px}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:8px;background:var(--soft);padding:8px 14px;border-radius:99px;min-height:44px;cursor:pointer;font-size:15px}
+.checks input{width:18px;height:18px;accent-color:var(--rasp)}
+.piece{display:grid;gap:10px;border-left:6px solid var(--rasp);padding:16px;border-radius:0 18px 18px 0;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.piece.n-facebook{border-left-color:var(--fb)}.piece.n-tiktok{border-left-color:var(--tt)}
+.tags{color:var(--rasp2);font-weight:700;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dh{font-weight:800;font-size:13px;color:var(--mute);text-align:center}
+.day{min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;font-size:13px}
+.day.out{opacity:.45}.day.today{border:2px solid var(--rasp)}
+.day .d{font-weight:800}
+.chip{display:block;width:100%;border:0;text-align:left;font:700 12px Nunito;padding:3px 6px;border-radius:8px;margin-top:4px;cursor:pointer;background:var(--soft);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.n-instagram{box-shadow:inset 4px 0 var(--ig)}.chip.n-facebook{box-shadow:inset 4px 0 var(--fb)}.chip.n-tiktok{box-shadow:inset 4px 0 var(--tt)}
+@media(max-width:600px){.day{min-height:64px;padding:4px}.chip{font-size:0;height:8px;padding:0;margin-top:3px}}
+.reel{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:860px){.reel{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#111;border-radius:34px;padding:10px;width:100%;max-width:320px;margin:0 auto}
+.phone canvas,.phone video{width:100%;aspect-ratio:9/16;border-radius:26px;display:block;background:var(--choc)}
+.slides{display:grid;gap:8px}
+.slide{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center}
+.slide img,.slide video{width:56px;height:56px;object-fit:cover;border-radius:12px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{background:var(--soft);border-radius:99px;height:18px;overflow:hidden}
+.bar .fl{height:100%;background:var(--rasp);border-radius:99px}
+.bar .fl.n-facebook{background:var(--fb)}.bar .fl.n-tiktok{background:var(--tt)}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+td input{width:90px;padding:6px 8px}
+.ai-out{white-space:pre-wrap;background:var(--soft);border-radius:18px;padding:16px;min-height:60px}
+.empty{text-align:center;padding:30px 16px;color:var(--mute)}
+dialog{border:0;border-radius:24px;padding:0;width:min(680px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#03222acc}
+dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:var(--cream);padding:12px 18px;border-radius:16px;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw;box-shadow:0 8px 30px #0005}
+.toast.on{display:flex}
+.toast button{background:none;border:0;color:var(--honey);font:800 15px Nunito;cursor:pointer;min-height:36px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}}
+[hidden]{display:none!important}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="logo">
+    <img src="logo.png" alt="Logo de Geolefantina, pastelería dulce">
+    <div><h1>Geolefantina</h1><small>tu community manager con IA</small></div>
+   </div>
+   <div class="aistate" id="aistate">Conectando la IA…</div>
+   <button type="button" class="btn sm hbtn" id="installBtn" hidden>Instalar como app</button>
+  </div>
+  <nav class="tabs" id="tabs">
+   <a href="#inicio">Inicio</a><a href="#biblioteca">Biblioteca</a><a href="#crear">Crear contenido</a><a href="#reels">Reels</a><a href="#calendario">Calendario</a><a href="#resultados">Resultados</a><a href="#marca">Mi marca</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <!-- INICIO -->
+ <section class="view" id="v-inicio">
+  <div class="hero">
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Subir fotos o videos">
+    <div>
+     <h2>Subí tus fotos y videos. Del resto me encargo yo.</h2>
+     <p>La IA reconoce cada producto, escribe los textos, arma reels y te deja la semana programada.</p>
+     <span class="btn">Elegir archivos</span>
+    </div>
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+     <ellipse cx="150" cy="268" rx="120" ry="16" fill="#0002"/>
+     <rect x="40" y="170" width="220" height="90" rx="18" fill="#f8f1d6"/>
+     <path d="M40 186c20 22 34-6 55 10s34-10 55 6 34-12 55 4 30-4 55-14v-6H40z" fill="#e3a43a"/>
+     <rect x="70" y="100" width="160" height="78" rx="16" fill="#00647b"/>
+     <path d="M70 114c16 18 28-4 46 8s28-8 46 4 28-10 46 2 14 0 22-8v-12H70z" fill="#f8f1d6"/>
+     <rect x="98" y="62" width="104" height="44" rx="12" fill="#f8f1d6"/>
+     <circle cx="150" cy="46" r="17" fill="#e3a43a"/><path d="M150 30c4-12 14-16 20-14-4 6-10 12-20 14z" fill="#b8dad9"/>
+     <g fill="#00647b"><circle cx="70" cy="226" r="5"/><circle cx="120" cy="236" r="5"/><circle cx="170" cy="226" r="5"/><circle cx="220" cy="236" r="5"/></g>
+     <g fill="#f8f1d6"><circle cx="100" cy="148" r="5"/><circle cx="150" cy="156" r="5"/><circle cx="200" cy="148" r="5"/></g>
+    </svg>
+    <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+   </div>
+   <div class="card">
+    <div class="sec" style="margin:0"><h3>Próximas publicaciones</h3><button class="btn sm pri" id="autoBtn">Piloto automático</button></div>
+    <div class="list" id="upcoming"></div>
+   </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="card" id="todayBox" hidden>
+   <h3>Para publicar hoy</h3>
+   <p class="mute">Copiá el texto, descargá la foto o el video y subilo a la red. Después marcalo como publicado.</p>
+   <div class="list" id="today"></div>
+  </div>
+ </section>
+
+ <!-- BIBLIOTECA -->
+ <section class="view" id="v-biblioteca">
+  <div class="sec"><div><h2>Biblioteca de productos</h2><p class="mute">Cada foto o video que subís queda analizado por la IA: nombre del producto, descripción e ideas de contenido.</p></div>
+   <button class="btn pri" id="upBtn2">Subir fotos o videos</button></div>
+  <div class="thumbs" id="lib"></div>
+ </section>
+
+ <!-- CREAR -->
+ <section class="view" id="v-crear">
+  <div class="sec"><div><h2>Crear contenido publicitario</h2><p class="mute">Elegí una o varias fotos, decí para qué redes y la IA escribe el posteo de cada una.</p></div></div>
+  <div class="side">
+   <div class="card"><h3>1. Elegí los productos</h3><p class="mute">Tocá para seleccionar.</p><div class="thumbs" id="crSel"></div></div>
+   <div class="card form">
+    <h3>2. ¿Qué querés lograr?</h3>
+    <div class="checks" id="crNets">
+     <label><input type="checkbox" value="instagram" checked> Instagram</label>
+     <label><input type="checkbox" value="facebook" checked> Facebook</label>
+     <label><input type="checkbox" value="tiktok"> TikTok</label>
+    </div>
+    <label>Objetivo<select id="crGoal">
+     <option>Vender más (pedidos por WhatsApp)</option><option>Presentar un producto nuevo</option><option>Promoción o descuento</option><option>Fecha especial (cumpleaños, día de la madre, Navidad)</option><option>Generar interacción y seguidores</option></select></label>
+    <label>Detalles opcionales<textarea id="crNotes" placeholder="Ej.: 2x1 en alfajores el viernes, envíos sin cargo en zona centro"></textarea></label>
+    <button class="btn pri" id="crGo">Generar textos con IA</button>
+   </div>
+  </div>
+  <div id="crOut" class="list" style="margin-top:20px"></div>
+ </section>
+
+ <!-- REELS -->
+ <section class="view" id="v-reels">
+  <div class="sec"><div><h2>Productor de reels</h2><p class="mute">Elegí fotos o videos en orden. La IA escribe el guion y la app arma un video vertical 9:16 listo para Instagram, TikTok o Facebook.</p></div></div>
+  <div class="reel">
+   <div class="form">
+    <div class="card"><h3>1. Tomas del reel</h3><p class="mute">Tocá en el orden en que querés que aparezcan (hasta 8).</p><div class="thumbs" id="rlSel"></div></div>
+    <div class="card form">
+     <div class="sec" style="margin:0"><h3>2. Guion y textos en pantalla</h3><button class="btn sm pri" id="rlAI">Escribir guion con IA</button></div>
+     <div class="slides" id="rlSlides"></div>
+     <label>Cierre (última pantalla)<input id="rlEnd" value="¡Hacé tu pedido!"></label>
+     <label>Segundos por toma<select id="rlDur"><option value="2">2 s</option><option value="2.5" selected>2,5 s</option><option value="3.5">3,5 s</option></select></label>
+     <label>Texto para la publicación<textarea id="rlCap" placeholder="La IA lo completa con el guion"></textarea></label>
+    </div>
+   </div>
+   <div class="card form">
+    <div class="phone"><canvas id="rlCanvas" width="720" height="1280"></canvas></div>
+    <div class="row" style="justify-content:center"><button class="btn sm" id="rlPlay">Ver vista previa</button><button class="btn sm pri" id="rlRec">Crear video</button></div>
+    <p class="mute" id="rlMsg" style="text-align:center"></p>
+    <div id="rlDone" hidden class="form">
+     <div class="phone"><video id="rlVideo" controls playsinline></video></div>
+     <div class="row" style="justify-content:center"><button class="btn sm pri" id="rlSave">Descargar video</button><button class="btn sm" id="rlLib">Guardar y programar</button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CALENDARIO -->
+ <section class="view" id="v-calendario">
+  <div class="sec"><div><h2 id="calTitle">Calendario</h2><p class="mute">Tocá una publicación para editarla. El piloto automático completa la semana con tus productos.</p></div>
+   <div class="row"><button class="btn sm" id="calPrev" aria-label="Mes anterior">‹</button><button class="btn sm" id="calNow">Hoy</button><button class="btn sm" id="calNext" aria-label="Mes siguiente">›</button><button class="btn sm pri" id="autoBtn2">Piloto automático</button><button class="btn sm" id="icsBtn">Recordatorios .ics</button></div></div>
+  <div class="cal" id="cal"></div>
+  <div class="card" style="margin-top:20px"><h3>Agenda</h3><div class="list" id="agenda"></div></div>
+ </section>
+
+ <!-- RESULTADOS -->
+ <section class="view" id="v-resultados">
+  <div class="sec"><div><h2 id="resTitle">Resultados</h2><p class="mute">Cargá los números que te muestra cada red (estadísticas de la publicación) y la IA te dice qué funciona y qué cambiar.</p></div>
+   <button class="btn pri" id="resAI">Analizar con IA</button></div>
+  <div class="stats" id="resStats"></div>
+  <div class="two">
+   <div class="card"><h3>Interacción por publicación</h3><p class="mute">Me gusta + comentarios + compartidos + guardados, sobre el alcance.</p><div class="bars" id="resBars"></div></div>
+   <div class="card"><h3>Lo que dice la IA</h3><div class="ai-out" id="resOut">Cuando tengas publicaciones con números cargados, tocá «Analizar con IA».</div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Números de cada publicación</h3><div class="scroll"><table id="resTable"></table></div></div>
+  <div class="card form" style="margin-top:20px">
+   <h3>Responder comentarios y mensajes</h3>
+   <p class="mute">Pegá lo que te escribió un cliente y la IA te propone una respuesta con el tono de tu marca.</p>
+   <textarea id="rpIn" placeholder="Ej.: ¿Hacen tortas sin TACC para el sábado? ¿Cuánto sale la de 20 porciones?"></textarea>
+   <div class="row"><button class="btn pri" id="rpGo">Proponer respuesta</button><button class="btn" id="rpCopy">Copiar respuesta</button></div>
+   <div class="ai-out" id="rpOut"></div>
+  </div>
+ </section>
+
+ <!-- MARCA -->
+ <section class="view" id="v-marca">
+  <div class="sec"><div><h2>Mi marca</h2><p class="mute">La IA usa estos datos en cada texto, reel y respuesta.</p></div></div>
+  <form class="card form" id="brandForm">
+   <div class="two">
+    <label>Nombre<input name="nombre"></label>
+    <label>Ciudad o barrio<input name="ciudad" placeholder="Ej.: Palermo, CABA"></label>
+    <label>Instagram<input name="ig" placeholder="@geolefantina"></label>
+    <label>WhatsApp para pedidos<input name="wa" placeholder="+54 9 11 …"></label>
+   </div>
+   <label>Tono de comunicación<select name="tono"><option>Cálido, cercano y tentador</option><option>Divertido y juvenil</option><option>Elegante y artesanal</option><option>Familiar y de barrio</option></select></label>
+   <label>Idioma y estilo<input name="idioma"></label>
+   <label>Productos estrella<input name="productos" placeholder="Ej.: chocotorta, lemon pie, alfajores de maicena, tortas personalizadas"></label>
+   <label>Datos que siempre conviene mencionar<textarea name="notas" placeholder="Ej.: pedidos con 48 h de anticipación, envíos en zona norte, opciones sin TACC"></textarea></label>
+   <label>Publicaciones por semana (piloto automático)<select name="frecuencia"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label>
+   <div class="row"><button class="btn pri" type="submit">Guardar marca</button><span class="mute" id="brandMsg"></span></div>
+  </form>
+  <div class="two" style="margin-top:20px">
+   <form class="card form" id="keyForm">
+    <h3>Inteligencia artificial</h3>
+    <p class="mute">La app usa la IA de Claude con tu propia clave de Anthropic. Creala en console.anthropic.com → API Keys y pegala acá. Se guarda solo en este dispositivo.</p>
+    <label>Clave de API<input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…"></label>
+    <div class="row"><button class="btn pri" type="submit">Guardar y probar</button><button class="btn" type="button" id="keyDel">Borrar clave</button></div>
+    <p class="mute" id="keyMsg"></p>
+    <p class="note">Cada uso de la IA se cobra en tu cuenta de Anthropic según lo que procese. Analizar una foto o escribir un posteo suele costar centavos de dólar.</p>
+   </form>
+   <div class="card form">
+    <h3>Copia de seguridad</h3>
+    <p class="mute">Tus fotos, publicaciones y resultados viven en este dispositivo. Guardá una copia de vez en cuando, o usala para pasar todo a otro teléfono o compu.</p>
+    <div class="row"><button class="btn pri" type="button" id="bkOut">Descargar copia</button><button class="btn" type="button" id="bkIn">Restaurar copia</button></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    <p class="mute" id="bkMsg"></p>
+   </div>
+  </div>
+  <p class="note" id="storeNote"></p>
+ </section>
+</main>
+
+<dialog id="dlg"><form class="in" id="pf" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status"><span id="toastTx"></span><button id="toastBtn" hidden></button></div>
+
+<script type="module">
+import Anthropic from "./anthropic-sdk.js";
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dtl=d=>ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const NETS={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'};
+const fmtDate=s=>{const d=new Date(s);if(isNaN(d))return 'Sin fecha';return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()].slice(0,3)+' · '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const num=n=>Number(n||0).toLocaleString('es-AR');
+
+const S={media:[],posts:[],brand:{nombre:'Geolefantina',ciudad:'',ig:'',wa:'',tono:'Cálido, cercano y tentador',idioma:'Español rioplatense, con voseo',productos:'',notas:'',frecuencia:'5'}};
+let db=null,assets=null,sample=null,dl=null,imgOK=false;
+const tmpUrl=new Map();
+const LS='geolefantina-v1';
+
+/* ---------- storage ---------- */
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.media=j.media||[];S.posts=j.posts||[];Object.assign(S.brand,j.brand||{})}}catch(e){}}
+function lsSave(){if(db)return;try{localStorage.setItem(LS,JSON.stringify({media:S.media.filter(m=>m.assetId),posts:S.posts,brand:S.brand}))}catch(e){}}
+async function put(col,o){
+ const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i<0)a.push(o);else a[i]=o;render();
+ if(db){try{await db.doc(col+'/'+o.id).set(JSON.parse(JSON.stringify(o)))}catch(e){toast('No se pudo guardar: '+(e.message||e))}}else lsSave();
+}
+async function del(col,id){
+ S[col]=S[col].filter(x=>x.id!==id);render();
+ if(db){try{await db.doc(col+'/'+id).delete()}catch(e){toast('No se pudo borrar')}}else lsSave();
+}
+async function saveBrand(){if(db){try{await db.doc('settings/brand').set({...S.brand})}catch(e){toast('No se pudo guardar la marca')}}else lsSave()}
+const blobUrl=new Map();
+const murl=m=>m.assetId?(blobUrl.get(m.assetId)||''):(tmpUrl.get(m.id)||'');
+/* IndexedDB */
+let idb=null;
+const idbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open('geolefantina',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('blobs')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(st,mode,fn)=>new Promise((res,rej)=>{const t=idb.transaction(st,mode),o=t.objectStore(st),r=fn(o);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
+const idbPut=(st,k,v)=>tx(st,'readwrite',o=>o.put(v,k));
+const idbDel=(st,k)=>tx(st,'readwrite',o=>o.delete(k));
+const idbGet=(st,k)=>tx(st,'readonly',o=>o.get(k));
+const idbAll=(st,pre)=>tx(st,'readonly',o=>pre?o.getAll(IDBKeyRange.bound(pre,pre+'\uffff')):o.getAll());
+const idbKeys=st=>tx(st,'readonly',o=>o.getAllKeys());
+function mkDb(){
+ const subs={};
+ const emitTo=async(col,cb)=>{const all=await idbAll('kv',col+'/');cb({docs:all.map(v=>({data:()=>v}))})};
+ const emit=col=>(subs[col]||[]).forEach(cb=>emitTo(col,cb));
+ return{
+  doc(path){const col=path.split('/')[0];return{
+   async set(o){await idbPut('kv',path,o);if(col!=='settings')emit(col)},
+   async delete(){await idbDel('kv',path);emit(col)},
+   onSnapshot(cb){idbGet('kv',path).then(v=>cb({exists:!!v,data:()=>v}));return()=>{}}}},
+  collection(col){return{onSnapshot(cb){(subs[col]=subs[col]||[]).push(cb);emitTo(col,cb);return()=>{}}}}
+ };
+}
+const assetsLocal={async upload(b){const id=uid();await idbPut('blobs',id,b);blobUrl.set(id,URL.createObjectURL(b));return{id}}};
+const dlLocal={async save({filename,data}){
+ const blob=data instanceof Blob?data:new Blob([data]);
+ const file=new File([blob],filename,{type:blob.type||'application/octet-stream'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}};
+/* IA con la API de Claude */
+const KEY='geolefantina-api-key';
+const getKey=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+const b64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
+function apiErr(e){
+ if(e&&e.code)return e;
+ const st=e&&e.status;
+ if(st===401||st===403)return{code:'bad_key',message:'la clave de IA no es válida'};
+ if(st===429)return{code:'rate_limited',message:'demasiados pedidos'};
+ if(st===529||st===503)return{code:'rate_limited',message:'la IA está sobrecargada'};
+ if(st===400&&/credit/i.test(e.message||''))return{code:'no_credit',message:'tu cuenta de Anthropic no tiene crédito'};
+ if(!st)return{code:'offline',message:'no hay conexión a internet'};
+ return{code:'api',message:(e.message||String(e)).slice(0,160)};
+}
+function initAI(){
+ const k=getKey();if(!k){sample=null;return}
+ const client=new Anthropic({apiKey:k,dangerouslyAllowBrowser:true});
+ const call=async(input,opts={})=>{
+  const content=[];
+  for(const b of opts.images||[])content.push({type:'image',source:{type:'base64',media_type:b.type||'image/jpeg',data:await b64(b)}});
+  content.push({type:'text',text:String(input)});
+  const params={model:'claude-opus-5-5',max_tokens:16000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+   output_config:{effort:opts.modelTier==='quick'?'low':'medium'},messages:[{role:'user',content}]};
+  let msg;
+  try{
+   if(opts.onText){let acc='';const st=client.beta.messages.stream(params);st.on('text',d=>{acc+=d;opts.onText({text:acc,delta:d})});msg=await st.finalMessage()}
+   else msg=await client.beta.messages.create(params);
+  }catch(e){throw apiErr(e)}
+  if(msg.stop_reason==='refusal')throw{code:'refusal',message:'la IA no quiso responder este pedido'};
+  return{text:msg.content.filter(b=>b.type==='text').map(b=>b.text).join(''),truncated:msg.stop_reason==='max_tokens'};
+ };
+ call.json=async(input,opts)=>{
+  const r=await call(input+'\n\nRespondé únicamente con el JSON, sin texto antes ni después y sin bloques de código.',opts);
+  const t=r.text,i=t.indexOf('{'),j=t.lastIndexOf('}');
+  if(i<0||j<i)throw{code:'api',message:'la respuesta no vino en el formato esperado'};
+  try{return JSON.parse(t.slice(i,j+1))}catch(e){throw{code:'api',message:'la respuesta no vino en el formato esperado'}}
+ };
+ call.limits=async()=>({images:true});
+ sample=call;imgOK=true;
+}
+function aiState(){$('#aistate').innerHTML=sample?'IA <b>activa</b>':'IA <b>sin configurar</b>'}
+const media=id=>S.media.find(m=>m.id===id);
+
+/* ---------- toast ---------- */
+let tT;
+function toast(msg,btn,fn){$('#toastTx').textContent=msg;const b=$('#toastBtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{fn&&fn();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),btn?7000:4000)}
+
+/* ---------- AI ---------- */
+function brandCtx(){const b=S.brand;return `Sos el community manager de "${b.nombre}", una pastelería${b.ciudad?' en '+b.ciudad:''}. Tono: ${b.tono}. Idioma: ${b.idioma}. Instagram: ${b.ig||'no indicado'}. WhatsApp para pedidos: ${b.wa||'no indicado'}. Productos estrella: ${b.productos||'no indicados'}. Datos a mencionar cuando corresponda: ${b.notas||'ninguno'}. No inventes precios, premios, ingredientes que no se ven ni datos que no te dieron. Hoy es ${DIAS[new Date().getDay()]} ${ymd(new Date())}.`}
+function aiErr(e){const c=e&&e.code;if(c==='bad_key'||(!sample&&!c))return toast('Cargá una clave de IA válida en Mi marca','Ir',()=>location.hash='marca');toast(c==='rate_limited'?'La IA está ocupada, probá en un minuto.':c==='no_credit'?'Tu cuenta de Anthropic no tiene crédito.':c==='offline'?'Sin conexión: la IA necesita internet.':'La IA no pudo responder: '+(e.message||e))}
+async function aiJSON(prompt,images){
+ if(!sample)throw {message:'falta configurar la IA en Mi marca'};
+ const o={modelTier:'default'};if(images&&images.length&&imgOK)o.images=images;
+ return await sample.json(prompt,o);
+}
+const blobCache=new Map();
+function loadEl(m){return new Promise((res,rej)=>{
+ if(m.type==='video'){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.crossOrigin='anonymous';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('video'));v.src=murl(m);v.load()}
+ else{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=murl(m)}})}
+async function aiBlob(m){
+ if(blobCache.has(m.id))return blobCache.get(m.id);
+ const el=await loadEl(m);
+ if(m.type==='video'){await new Promise(r=>{el.onseeked=r;el.currentTime=Math.min(1,(el.duration||2)/2)})}
+ const w=el.naturalWidth||el.videoWidth,h=el.naturalHeight||el.videoHeight,s=Math.min(1,900/Math.max(w,h));
+ const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(el,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));blobCache.set(m.id,b);return b;
+}
+async function blobs(ms){const out=[];for(const m of ms.slice(0,6)){try{out.push(await aiBlob(m))}catch(e){}}return out}
+const mediaCtx=ms=>ms.map(m=>`- id ${m.id} (${m.type==='video'?'video':'foto'}): ${m.producto||m.name}${m.desc?' — '+m.desc:''}`).join('\n');
+
+async function analyze(m){
+ if(!sample){m.estado='';put('media',{...m});return}
+ try{
+  const r=await aiJSON(`${brandCtx()}\nMirá esta ${m.type==='video'?'imagen tomada de un video':'foto'} de un producto de la pastelería (archivo "${m.name}"). Respondé solo con JSON: {"producto":"nombre corto y comercial del producto","desc":"descripción tentadora de 1 o 2 frases, solo con lo que se ve","ideas":["3 ideas cortas de publicación"],"calidad":"consejo breve para mejorar la foto, o vacío si está bien"}`,[await aiBlob(m)]);
+  put('media',{...media(m.id)||m,producto:String(r.producto||''),desc:String(r.desc||''),ideas:(r.ideas||[]).map(String).slice(0,4),calidad:String(r.calidad||''),estado:''});
+ }catch(e){put('media',{...media(m.id)||m,estado:''});aiErr(e)}
+}
+
+/* ---------- upload ---------- */
+async function addFiles(files){
+ const fs=[...files].filter(f=>/^(image|video)\//.test(f.type));if(!fs.length)return toast('Elegí fotos o videos');
+ toast('Subiendo '+fs.length+' archivo'+(fs.length>1?'s':'')+'…');
+ for(const f of fs){
+  const id=uid();let assetId=null;
+  if(assets){try{const r=await assets.upload(f);assetId=r.id}catch(e){toast(e.code==='unsupported_type'?e.message:'No se pudo subir '+f.name);continue}}
+  else tmpUrl.set(id,URL.createObjectURL(f));
+  const m={id,assetId,type:f.type.startsWith('video')?'video':'image',name:f.name,ts:Date.now(),producto:'',desc:'',ideas:[],estado:sample?'analizando':''};
+  await put('media',m);analyze(m);
+ }
+ if(location.hash!=='#biblioteca')location.hash='biblioteca';
+}
+const fileIn=$('#file');
+fileIn.onchange=()=>{addFiles(fileIn.files);fileIn.value=''};
+const drop=$('#drop');
+drop.onclick=()=>fileIn.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click()}};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)};
+$('#upBtn2').onclick=()=>fileIn.click();
+
+/* ---------- thumbs ---------- */
+function mtag(m,cls=''){const u=esc(murl(m));return m.type==='video'?`<video class="${cls}" src="${u}#t=0.5" muted playsinline preload="metadata"></video>`:`<img class="${cls}" src="${u}" alt="${esc(m.producto||m.name)}" loading="lazy">`}
+function thumb(m,{sel,ord,sub}={}){
+ return `<button type="button" class="thumb${sel?' sel':''}" data-id="${esc(m.id)}">${mtag(m)}${ord?`<span class="ord">${ord}</span>`:''}${m.type==='video'?'<span class="vid">video</span>':''}<span class="cap"><b>${esc(m.producto||m.name)}</b>${sub?`<span class="mute">${sub}</span>`:''}</span></button>`;
+}
+
+/* ---------- render ---------- */
+const sorted=()=>[...S.posts].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+function postItem(p){
+ const m=media((p.media||[])[0]);
+ return `<button type="button" class="item" data-post="${esc(p.id)}">${m?mtag(m):'<span class="ph"></span>'}<span><span class="row" style="gap:8px"><span class="net n-${esc(p.red)}"><i></i>${esc(NETS[p.red]||p.red)}</span><span class="badge b-${esc(p.estado)}">${esc(p.estado)}</span><span class="mute">${esc(fmtDate(p.fecha))} · ${esc(p.formato||'post')}</span></span><span class="s">${esc(p.texto)}</span></span></button>`;
+}
+function eng(p){const x=p.metricas||{};const a=+x.alcance||0;const i=(+x.likes||0)+(+x.comentarios||0)+(+x.compartidos||0)+(+x.guardados||0);return{a,i,r:a?i/a:0}}
+
+function renderInicio(){
+ const now=dtl(new Date()),up=sorted().filter(p=>p.estado!=='publicado'&&p.fecha>=ymd(new Date())).slice(0,5);
+ $('#upcoming').innerHTML=up.length?up.map(postItem).join(''):`<div class="empty">Todavía no hay publicaciones programadas.<br>Subí fotos y tocá <b>Piloto automático</b>.</div>`;
+ const pub=S.posts.filter(p=>p.estado==='publicado'),alc=pub.reduce((s,p)=>s+eng(p).a,0);
+ $('#stats').innerHTML=[[S.media.length,'fotos y videos'],[S.posts.filter(p=>p.estado==='programado').length,'programadas'],[pub.length,'publicadas'],[num(alc),'personas alcanzadas']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+ const td=sorted().filter(p=>p.estado==='programado'&&String(p.fecha).slice(0,10)<=ymd(new Date()));
+ $('#todayBox').hidden=!td.length;
+ $('#today').innerHTML=td.map(p=>`<div class="piece n-${esc(p.red)}"><div class="row"><span class="net n-${esc(p.red)}"><i></i>${esc(NETS[p.red])}</span><span class="mute">${esc(fmtDate(p.fecha))}${p.fecha<now?' · ya es la hora':''}</span></div><div>${esc(p.texto)}</div><div class="tags">${esc((p.hashtags||[]).join(' '))}</div><div class="row"><button type="button" class="btn sm pri" data-copy="${esc(p.id)}">Copiar texto</button><button type="button" class="btn sm" data-dl="${esc(p.id)}">Descargar archivo</button><button type="button" class="btn sm" data-pub="${esc(p.id)}">Marcar publicada</button></div></div>`).join('');
+}
+function renderLib(){
+ $('#lib').innerHTML=S.media.length?[...S.media].sort((a,b)=>b.ts-a.ts).map(m=>thumb(m,{sub:m.estado==='analizando'?'<span class="spin"></span> analizando…':esc(m.desc).slice(0,80)})).join(''):`<div class="empty" style="grid-column:1/-1">Tu biblioteca está vacía. Subí fotos de tortas, alfajores, budines… lo que tengas.</div>`;
+}
+let crPick=new Set(),rlPick=[];
+function renderPickers(){
+ const ms=[...S.media].sort((a,b)=>b.ts-a.ts);
+ const none='<div class="empty" style="grid-column:1/-1">Primero subí fotos o videos.</div>';
+ $('#crSel').innerHTML=ms.length?ms.map(m=>thumb(m,{sel:crPick.has(m.id)})).join(''):none;
+ $('#rlSel').innerHTML=ms.length?ms.map(m=>{const i=rlPick.indexOf(m.id);return thumb(m,{sel:i>=0,ord:i>=0?i+1:0})}).join(''):none;
+}
+function renderSlides(){
+ rlPick=rlPick.filter(id=>media(id));
+ $('#rlSlides').innerHTML=rlPick.length?rlPick.map((id,i)=>{const m=media(id);return `<div class="slide">${mtag(m)}<input data-slide="${esc(id)}" value="${esc(R.txt[id]??'')}" placeholder="Texto en pantalla ${i+1}" aria-label="Texto de la toma ${i+1}"><button type="button" class="btn sm" data-rm="${esc(id)}" aria-label="Quitar">✕</button></div>`}).join(''):'<p class="mute">Todavía no elegiste tomas.</p>';
+}
+let calM=new Date();calM.setDate(1);
+function renderCal(){
+ const y=calM.getFullYear(),mo=calM.getMonth();
+ $('#calTitle').textContent=MESES[mo][0].toUpperCase()+MESES[mo].slice(1)+' '+y;
+ const start=new Date(y,mo,1);start.setDate(1-((start.getDay()+6)%7));
+ const tdy=ymd(new Date());let h=['lun','mar','mié','jue','vie','sáb','dom'].map(d=>`<div class="dh">${d}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);
+  const ps=sorted().filter(p=>String(p.fecha).slice(0,10)===k);
+  h+=`<div class="day${d.getMonth()!==mo?' out':''}${k===tdy?' today':''}"><span class="d">${d.getDate()}</span>${ps.map(p=>`<button type="button" class="chip n-${esc(p.red)}" data-post="${esc(p.id)}" title="${esc(NETS[p.red]+' · '+p.texto)}">${esc(String(p.fecha).slice(11,16))} ${esc(NETS[p.red]||'')}</button>`).join('')}</div>`;
+  if(i===34&&new Date(start.getTime()+35*864e5).getMonth()!==mo)break;}
+ $('#cal').innerHTML=h;
+ const ag=sorted().filter(p=>String(p.fecha).slice(0,10)>=tdy);
+ $('#agenda').innerHTML=ag.length?ag.map(postItem).join(''):'<div class="empty">Nada en agenda desde hoy.</div>';
+}
+function renderRes(){
+ const pub=sorted().filter(p=>p.estado==='publicado'),wm=pub.filter(p=>eng(p).a);
+ const alc=wm.reduce((s,p)=>s+eng(p).a,0),it=wm.reduce((s,p)=>s+eng(p).i,0);
+ const byNet={},byHour={};wm.forEach(p=>{const e=eng(p);(byNet[p.red]=byNet[p.red]||[]).push(e.r);const h=+String(p.fecha).slice(11,13);const b=h<12?'mañana':h<17?'tarde':'noche';(byHour[b]=byHour[b]||[]).push(e.r)});
+ const best=o=>{let k='—',v=-1;for(const [a,r] of Object.entries(o)){const m=r.reduce((s,x)=>s+x,0)/r.length;if(m>v){v=m;k=a}}return k};
+ $('#resTitle').textContent=wm.length?`${(alc?it/alc*100:0).toFixed(1).replace('.',',')} % de interacción en ${wm.length} publicaciones medidas`:'Resultados';
+ $('#resStats').innerHTML=[[num(alc),'alcance total'],[num(it),'interacciones'],[NETS[best(byNet)]||'—','red que mejor responde'],[best(byHour),'mejor momento del día']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+ const top=[...wm].sort((a,b)=>eng(b).r-eng(a).r).slice(0,8),mx=Math.max(...top.map(p=>eng(p).r),.0001);
+ $('#resBars').innerHTML=top.length?top.map(p=>{const m=media((p.media||[])[0]);return `<div class="bar"><span class="nm">${esc((m&&m.producto)||p.texto.slice(0,30))} · ${esc(NETS[p.red])}</span><span class="tr"><span class="fl n-${esc(p.red)}" style="width:${(eng(p).r/mx*100).toFixed(1)}%;display:block"></span></span><b>${(eng(p).r*100).toFixed(1).replace('.',',')} %</b></div>`}).join(''):'<p class="mute">Cuando marques publicaciones como publicadas y cargues su alcance, aparecen acá.</p>';
+ const F=['alcance','likes','comentarios','compartidos','guardados'];
+ $('#resTable').innerHTML=pub.length?`<thead><tr><th>Publicación</th><th>Alcance</th><th>Me gusta</th><th>Coment.</th><th>Compart.</th><th>Guard.</th></tr></thead><tbody>${pub.map(p=>`<tr><td><span class="net n-${esc(p.red)}"><i></i>${esc(NETS[p.red])}</span><br><span class="mute">${esc(fmtDate(p.fecha))}</span></td>${F.map(f=>`<td><input type="number" min="0" inputmode="numeric" data-met="${esc(p.id)}" data-f="${f}" value="${esc((p.metricas||{})[f]??'')}" aria-label="${f}"></td>`).join('')}</tr>`).join('')}</tbody>`:'<tbody><tr><td class="mute">Todavía no hay publicaciones marcadas como publicadas.</td></tr></tbody>';
+}
+function renderBrand(){const f=$('#brandForm');for(const [k,v] of Object.entries(S.brand)){if(f.elements[k]&&document.activeElement!==f.elements[k])f.elements[k].value=v}}
+function render(){renderInicio();renderLib();renderPickers();renderSlides();renderCal();renderRes();renderBrand();checkDue()}
+
+/* ---------- app de escritorio ---------- */
+let dApp=null,notified=new Set();
+try{notified=new Set(JSON.parse(localStorage.getItem(LS+'-avisos')||'[]'))}catch(e){}
+function checkDue(){
+ if(!dApp)return;const now=new Date(),ns=dtl(now),from=dtl(new Date(now.getTime()-15*60000));
+ const due=S.posts.filter(p=>p.estado==='programado'&&p.fecha&&p.fecha<=ns);
+ dApp.app.dock.setBadge(due.length?String(due.length):'').catch(()=>{});
+ for(const p of due){if(p.fecha>=from&&!notified.has(p.id)){notified.add(p.id);
+  dApp.notification.show({body:('Hora de publicar en '+NETS[p.red]+' ('+p.formato+'): '+p.texto).slice(0,300)}).catch(()=>{})}}
+ try{localStorage.setItem(LS+'-avisos',JSON.stringify([...notified].slice(-200)))}catch(e){}
+}
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;appButton()});
+addEventListener('appinstalled',()=>{installEvt=null;toast('¡App instalada!');appButton()});
+function appButton(){
+ const ib=$('#installBtn');
+ if(installEvt){ib.hidden=false;ib.textContent='Instalar app';ib.onclick=async()=>{installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;appButton()};return}
+ if('Notification' in window&&Notification.permission==='default'){ib.hidden=false;ib.textContent='Activar avisos';
+  ib.onclick=async()=>{const p=await Notification.requestPermission().catch(()=>'denied');if(p==='granted')toast('Te aviso cuando llegue la hora de cada publicación');appButton();checkDue()};return}
+ ib.hidden=true;
+}
+function setupApp(){
+ dApp={app:{dock:{setBadge:async t=>{try{t?await navigator.setAppBadge(+t):await navigator.clearAppBadge()}catch(e){}}}},
+  notification:{show:async({body})=>{if(!('Notification' in window)||Notification.permission!=='granted')return;
+   const reg=await navigator.serviceWorker?.getRegistration().catch(()=>null);
+   if(reg)reg.showNotification('Geolefantina',{body,icon:'icon-192.png',badge:'icon-192.png'});else new Notification('Geolefantina',{body,icon:'icon-192.png'})}}};
+ appButton();checkDue();setInterval(checkDue,60000);
+}
+/* ---------- routing ---------- */
+const VIEWS=['inicio','biblioteca','crear','reels','calendario','resultados','marca'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(v!=='reels')stopPrev();}
+addEventListener('hashchange',route);
+
+/* ---------- clicks (delegated) ---------- */
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-post],[data-copy],[data-dl],[data-pub],[data-rm],.thumb');if(!t)return;
+ if(t.dataset.post)return openPost(t.dataset.post);
+ if(t.dataset.copy){const p=S.posts.find(x=>x.id===t.dataset.copy);return copy(p.texto+'\n\n'+(p.hashtags||[]).join(' '))}
+ if(t.dataset.dl){const p=S.posts.find(x=>x.id===t.dataset.dl);for(const id of p.media||[])await saveMedia(media(id));return}
+ if(t.dataset.pub){const p=S.posts.find(x=>x.id===t.dataset.pub);put('posts',{...p,estado:'publicado'});return toast('¡Listo! Cargá sus números en Resultados cuando los tengas.')}
+ if(t.dataset.rm){rlPick=rlPick.filter(x=>x!==t.dataset.rm);renderPickers();renderSlides();return}
+ const id=t.dataset.id;
+ if(t.closest('#crSel')){crPick.has(id)?crPick.delete(id):crPick.add(id);renderPickers()}
+ else if(t.closest('#rlSel')){const i=rlPick.indexOf(id);if(i>=0)rlPick.splice(i,1);else if(rlPick.length<8)rlPick.push(id);else toast('Hasta 8 tomas por reel');renderPickers();renderSlides()}
+ else if(t.closest('#lib'))openMedia(id);
+});
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Texto copiado')}catch(e){toast('No se pudo copiar: seleccioná el texto a mano')}}
+async function saveFile(name,blob){if(!dl)return toast('No se pudo descargar');try{await dl.save({filename:name,data:blob});}catch(e){if(e&&e.code!=='cancelled')toast('No se pudo descargar')}}
+async function saveMedia(m){if(!m)return;try{const b=await (await fetch(murl(m))).blob();const ext=(m.name.split('.').pop()||'jpg');await saveFile(((m.producto||'geolefantina').replace(/[^\wáéíóúñ ]/gi,'').trim().replace(/\s+/g,'-')||'archivo')+'.'+ext,b)}catch(e){toast('No se pudo leer el archivo')}}
+
+/* ---------- media dialog ---------- */
+const dlg=$('#dlg'),pf=$('#pf');
+function openMedia(id){
+ const m=media(id);if(!m)return;
+ pf.innerHTML=`<div class="phone" style="max-width:260px;background:none;padding:0">${m.type==='video'?`<video src="${esc(murl(m))}" controls playsinline style="width:100%;border-radius:18px"></video>`:`<img src="${esc(murl(m))}" alt="" style="width:100%;border-radius:18px">`}</div>
+ <label>Producto<input name="producto" value="${esc(m.producto)}"></label>
+ <label>Descripción<textarea name="desc">${esc(m.desc)}</textarea></label>
+ ${(m.ideas||[]).length?`<div><b>Ideas de la IA</b><ul>${m.ideas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
+ ${m.calidad?`<p class="mute"><b>Consejo de foto:</b> ${esc(m.calidad)}</p>`:''}
+ <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" type="button" id="mAI">Volver a analizar</button><button class="btn" type="button" id="mDl">Descargar</button><button class="btn" type="button" id="mDel">Eliminar</button><button class="btn" value="x" formnovalidate>Cerrar</button></div>`;
+ pf.onsubmit=ev=>{if(ev.submitter&&ev.submitter.value==='save')put('media',{...m,producto:pf.elements.producto.value,desc:pf.elements.desc.value})};
+ $('#mAI').onclick=()=>{dlg.close();put('media',{...m,estado:'analizando'});analyze({...m})};
+ $('#mDl').onclick=()=>saveMedia(m);
+ $('#mDel').onclick=()=>{dlg.close();del('media',m.id);toast('Archivo quitado de la biblioteca','Deshacer',()=>put('media',m))};
+ dlg.showModal();
+}
+
+/* ---------- post dialog ---------- */
+function openPost(id,draft){
+ const p=draft||S.posts.find(x=>x.id===id);if(!p)return;
+ const met=p.metricas||{};
+ pf.innerHTML=`<h3>${draft?'Nueva publicación':'Publicación'}</h3>
+ <div class="row">${(p.media||[]).map(media).filter(Boolean).map(m=>`<span class="item" style="width:auto;padding:4px">${mtag(m)}</span>`).join('')}</div>
+ <div class="two"><label>Red<select name="red">${Object.entries(NETS).map(([k,v])=>`<option value="${k}"${p.red===k?' selected':''}>${v}</option>`).join('')}</select></label>
+ <label>Formato<select name="formato">${['post','carrusel','reel','historia'].map(f=>`<option${p.formato===f?' selected':''}>${f}</option>`).join('')}</select></label>
+ <label>Fecha y hora<input type="datetime-local" name="fecha" value="${esc(p.fecha)}"></label>
+ <label>Estado<select name="estado">${['borrador','programado','publicado'].map(f=>`<option${p.estado===f?' selected':''}>${f}</option>`).join('')}</select></label></div>
+ <label>Texto<textarea name="texto" rows="7">${esc(p.texto)}</textarea></label>
+ <label>Hashtags<input name="hashtags" value="${esc((p.hashtags||[]).join(' '))}"></label>
+ <fieldset style="border:1px solid var(--line);border-radius:14px"><legend class="mute">Resultados (cuando esté publicada)</legend><div class="metrics">${[['alcance','Alcance'],['likes','Me gusta'],['comentarios','Coment.'],['compartidos','Compart.'],['guardados','Guard.']].map(([k,l])=>`<label>${l}<input type="number" min="0" name="m_${k}" value="${esc(met[k]??'')}"></label>`).join('')}</div></fieldset>
+ <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" type="button" id="pAI">Mejorar con IA</button><button class="btn" type="button" id="pCp">Copiar texto</button><button class="btn" type="button" id="pDl">Descargar archivo</button>${draft?'':'<button class="btn" type="button" id="pDel">Eliminar</button>'}<button class="btn" value="x">Cerrar</button></div>`;
+ const read=()=>({...p,red:pf.elements.red.value,formato:pf.elements.formato.value,fecha:pf.elements.fecha.value,estado:pf.elements.estado.value,texto:pf.elements.texto.value,hashtags:pf.elements.hashtags.value.split(/\s+/).filter(Boolean),metricas:Object.fromEntries(['alcance','likes','comentarios','compartidos','guardados'].map(k=>[k,pf.elements['m_'+k].value===''?'':+pf.elements['m_'+k].value]))});
+ pf.onsubmit=ev=>{if(ev.submitter&&ev.submitter.value==='save'){put('posts',read());toast('Publicación guardada')}};
+ $('#pCp').onclick=()=>{const r=read();copy(r.texto+'\n\n'+r.hashtags.join(' '))};
+ $('#pDl').onclick=async()=>{for(const i of p.media||[])await saveMedia(media(i))};
+ const pd=$('#pDel');if(pd)pd.onclick=()=>{dlg.close();del('posts',p.id);toast('Publicación eliminada','Deshacer',()=>put('posts',p))};
+ $('#pAI').onclick=async ev=>{const b=ev.currentTarget,r=read();b.disabled=true;b.innerHTML='<span class="spin"></span> Mejorando…';
+  try{const o=await aiJSON(`${brandCtx()}\nMejorá este texto para ${NETS[r.red]} (${r.formato}). Más gancho en la primera línea, llamado a la acción claro, longitud adecuada a la red. Texto actual:\n"""${r.texto}"""\nHashtags actuales: ${r.hashtags.join(' ')}\nRespondé solo con JSON: {"texto":"...","hashtags":["#..."]}`);
+   pf.elements.texto.value=String(o.texto||r.texto);pf.elements.hashtags.value=(o.hashtags||r.hashtags).map(String).join(' ')}catch(e){aiErr(e)}
+  b.disabled=false;b.textContent='Mejorar con IA'};
+ dlg.showModal();
+}
+
+/* ---------- crear ---------- */
+$('#crGo').onclick=async ev=>{
+ const ms=[...crPick].map(media).filter(Boolean);if(!ms.length)return toast('Elegí al menos un producto');
+ const nets=[...document.querySelectorAll('#crNets input:checked')].map(i=>i.value);if(!nets.length)return toast('Elegí al menos una red');
+ const b=ev.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Escribiendo…';
+ try{
+  const r=await aiJSON(`${brandCtx()}\nProductos elegidos (las imágenes van adjuntas en el mismo orden):\n${mediaCtx(ms)}\nObjetivo: ${$('#crGoal').value}. Detalles: ${$('#crNotes').value||'ninguno'}.\nEscribí una publicación para cada red: ${nets.map(n=>NETS[n]).join(', ')}. Adaptá largo y estilo a cada red (Instagram: gancho + emojis moderados + CTA; Facebook: más informativo; TikTok: corto y con onda). Elegí el formato ideal (post, carrusel, reel o historia) y un día y horario sugeridos dentro de los próximos 7 días, en horarios de alto movimiento para pastelerías.\nRespondé solo con JSON: {"piezas":[{"red":"instagram|facebook|tiktok","formato":"post|carrusel|reel|historia","texto":"...","hashtags":["#..."],"fecha":"YYYY-MM-DDTHH:MM","porque":"una frase sobre la elección de horario y formato"}]}`,await blobs(ms));
+  const ps=(r.piezas||[]).filter(x=>NETS[x.red]);
+  $('#crOut').innerHTML=ps.length?ps.map((x,i)=>`<div class="piece n-${esc(x.red)}" data-i="${i}"><div class="row"><span class="net n-${esc(x.red)}"><i></i>${esc(NETS[x.red])}</span><span class="badge">${esc(x.formato)}</span><span class="mute">${esc(x.porque||'')}</span></div><textarea aria-label="Texto">${esc(x.texto)}</textarea><input aria-label="Hashtags" value="${esc((x.hashtags||[]).join(' '))}"><div class="row"><input type="datetime-local" aria-label="Fecha" value="${esc(String(x.fecha||'').slice(0,16))}" style="width:auto"><button type="button" class="btn sm pri" data-sched="programado">Programar</button><button type="button" class="btn sm" data-sched="borrador">Guardar borrador</button><button type="button" class="btn sm" data-cp>Copiar</button></div></div>`).join(''):'<p class="mute">La IA no devolvió textos. Probá de nuevo.</p>';
+  $('#crOut').onclick=e2=>{const pc=e2.target.closest('.piece');if(!pc)return;const x=ps[+pc.dataset.i],[ta,hs,dt]=pc.querySelectorAll('textarea,input');
+   if(e2.target.dataset.cp!==undefined)return copy(ta.value+'\n\n'+hs.value);
+   const st=e2.target.dataset.sched;if(!st)return;
+   put('posts',{id:uid(),red:x.red,formato:x.formato||'post',texto:ta.value,hashtags:hs.value.split(/\s+/).filter(Boolean),fecha:dt.value||dtl(new Date()),estado:st,media:ms.map(m=>m.id),ts:Date.now()});
+   e2.target.textContent=st==='programado'?'Programada ✓':'Guardado ✓';e2.target.disabled=true};
+ }catch(e){aiErr(e)}
+ b.disabled=false;b.textContent='Generar textos con IA';
+};
+
+/* ---------- piloto automático ---------- */
+async function autopilot(ev){
+ const b=ev.currentTarget;
+ if(!S.media.length)return toast('Primero subí fotos o videos de tus productos');
+ const n=+S.brand.frecuencia||5,ms=S.media.slice(-24);
+ const ya=sorted().filter(p=>p.fecha>=ymd(new Date())).map(p=>`${p.fecha} ${p.red} ${p.formato}`).join('\n')||'ninguna';
+ b.disabled=true;const old=b.textContent;b.innerHTML='<span class="spin"></span> Planificando…';
+ try{
+  const r=await aiJSON(`${brandCtx()}\nBiblioteca de productos disponibles:\n${mediaCtx(ms)}\nPublicaciones ya agendadas:\n${ya}\nArmá el plan de los próximos 7 días (empezando mañana) con ${n} publicaciones repartidas entre Instagram, Facebook y TikTok, sin chocar con lo ya agendado. Variá productos, formatos (post, carrusel, reel, historia) y objetivos (antojo, pedido por WhatsApp, detrás de escena, pregunta a la comunidad, fecha especial si hay alguna cerca). Usá horarios de alto movimiento para pastelerías. Usá solo ids de la biblioteca.\nRespondé solo con JSON: {"posts":[{"fecha":"YYYY-MM-DDTHH:MM","red":"instagram|facebook|tiktok","formato":"post|carrusel|reel|historia","media":["id"],"texto":"texto completo listo para publicar","hashtags":["#..."]}]}`);
+  const ok=(r.posts||[]).filter(p=>NETS[p.red]&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(p.fecha||'')).map(p=>({id:uid(),red:p.red,formato:String(p.formato||'post'),fecha:p.fecha.slice(0,16),media:(p.media||[]).map(String).filter(media),texto:String(p.texto||''),hashtags:(p.hashtags||[]).map(String),estado:'programado',ts:Date.now()}));
+  for(const p of ok)await put('posts',p);
+  toast(ok.length?`Listo: ${ok.length} publicaciones programadas para esta semana.`:'La IA no devolvió un plan válido. Probá de nuevo.');
+  if(ok.length){calM=new Date(ok[0].fecha);calM.setDate(1);location.hash='calendario';render()}
+ }catch(e){aiErr(e)}
+ b.disabled=false;b.textContent=old;
+}
+$('#autoBtn').onclick=autopilot;$('#autoBtn2').onclick=autopilot;
+$('#calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
+$('#calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
+$('#calNow').onclick=()=>{calM=new Date();calM.setDate(1);renderCal()};
+$('#icsBtn').onclick=()=>{
+ const ps=sorted().filter(p=>p.estado==='programado');if(!ps.length)return toast('No hay publicaciones programadas');
+ const f=s=>String(s).replace(/[-:]/g,'')+'00';const ix=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Geolefantina//CM IA//ES',...ps.flatMap(p=>['BEGIN:VEVENT','UID:'+p.id+'@geolefantina','DTSTAMP:'+f(dtl(new Date())),'DTSTART:'+f(p.fecha),'DURATION:PT15M','SUMMARY:'+ix('Publicar en '+NETS[p.red]+' ('+p.formato+')'),'DESCRIPTION:'+ix(p.texto+'\n\n'+(p.hashtags||[]).join(' ')),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:Publicar','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+ saveFile('geolefantina-publicaciones.ics',new Blob([ics],{type:'text/calendar'}));
+};
+
+/* ---------- reels ---------- */
+const R={txt:{}};
+$('#rlSlides').addEventListener('input',e=>{if(e.target.dataset.slide)R.txt[e.target.dataset.slide]=e.target.value});
+$('#rlAI').onclick=async ev=>{
+ const ms=rlPick.map(media).filter(Boolean);if(!ms.length)return toast('Elegí las tomas del reel');
+ const b=ev.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Escribiendo…';
+ try{const r=await aiJSON(`${brandCtx()}\nVamos a hacer un reel vertical con estas ${ms.length} tomas, en este orden (imágenes adjuntas en el mismo orden):\n${mediaCtx(ms)}\nEscribí un texto en pantalla por toma (máximo 6 palabras cada uno, que cuenten una mini historia con gancho en la primera), un cierre corto con llamado a la acción y el texto de la publicación con hashtags.\nRespondé solo con JSON: {"textos":["..."],"cierre":"...","caption":"...","hashtags":["#..."]}`,await blobs(ms));
+  ms.forEach((m,i)=>{if(r.textos&&r.textos[i])R.txt[m.id]=String(r.textos[i])});
+  if(r.cierre)$('#rlEnd').value=String(r.cierre);
+  $('#rlCap').value=String(r.caption||'')+(r.hashtags?'\n\n'+r.hashtags.map(String).join(' '):'');
+  renderSlides();playPrev();
+ }catch(e){aiErr(e)}
+ b.disabled=false;b.textContent='Escribir guion con IA';
+};
+const cv=$('#rlCanvas'),cx=cv.getContext('2d'),W=720,H=1280;
+let els=[],raf=0,lastI=-1;
+async function prepEls(){els=[];for(const id of rlPick){const m=media(id);try{const el=await loadEl(m);if(m.type==='video'){el.loop=true}els.push({el,id,video:m.type==='video'})}catch(e){}}return els.length}
+function cover(el,s,a,dir){const w=el.naturalWidth||el.videoWidth,h=el.naturalHeight||el.videoHeight;if(!w)return;const k=Math.max(W/w,H/h)*s,dw=w*k,dh=h*k;cx.globalAlpha=a;cx.drawImage(el,(W-dw)/2+dir*(s-1)*W*.5,(H-dh)/2,dw,dh);cx.globalAlpha=1}
+function wrap(t,maxW){const ws=String(t).split(/\s+/),ls=[];let l='';for(const w of ws){const x=l?l+' '+w:w;if(cx.measureText(x).width>maxW&&l){ls.push(l);l=w}else l=x}if(l)ls.push(l);return ls}
+function box(t,y,size,bg,fg,a){if(!t)return;cx.font=`${size}px Marcellus, Georgia, serif`;const ls=wrap(t,W-160),lh=size*1.18,bh=ls.length*lh+44,bw=Math.max(...ls.map(l=>cx.measureText(l).width))+70;
+ cx.globalAlpha=a;cx.fillStyle=bg;cx.beginPath();cx.roundRect?cx.roundRect((W-bw)/2,y,bw,bh,28):cx.rect((W-bw)/2,y,bw,bh);cx.fill();
+ cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='top';ls.forEach((l,i)=>cx.fillText(l,W/2,y+22+i*lh));cx.globalAlpha=1}
+function frame(t){
+ const d=+$('#rlDur').value,n=els.length,fade=.45,end=2.4;
+ cx.fillStyle='#00647b';cx.fillRect(0,0,W,H);
+ if(t<n*d){const i=Math.floor(t/d),p=(t-i*d)/d,E=els[i];
+  if(i!==lastI){lastI=i;if(E.video){E.el.currentTime=0;E.el.play().catch(()=>{})}}
+  if(i>0&&t-i*d<fade)cover(els[i-1].el,1.06+.1,1,i%2?1:-1);
+  cover(E.el,1.06+.1*p,i>0?Math.min(1,(t-i*d)/fade):1,i%2?-1:1);
+  const g=cx.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,'#000a');cx.fillStyle=g;cx.fillRect(0,H*.55,W,H*.45);
+  box(R.txt[E.id]||'',H*.68,58,'#00647bee','#f8f1d6',Math.min(1,p*4));
+ }else{const q=Math.min(1,(t-n*d)/.5);if(n)cover(els[n-1].el,1.16,1-q,1);
+  cx.globalAlpha=q;cx.fillStyle='#00647b';cx.fillRect(0,0,W,H);if(logo.complete&&logo.naturalWidth){const z=420*(.9+.1*q);cx.drawImage(logo,(W-z)/2,H*.38-z/2,z,z)}cx.globalAlpha=1;
+  box($('#rlEnd').value,H*.58,58,'#f8f1d6','#00647b',q);
+  const sub=[S.brand.ig,S.brand.wa&&'WhatsApp '+S.brand.wa].filter(Boolean).join('  ·  ');
+  if(sub){cx.globalAlpha=q;cx.font='700 36px Nunito, sans-serif';cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(sub,W/2,H*.76);cx.globalAlpha=1}}
+ if(t<n*d&&logo.naturalWidth)cx.drawImage(logo,W-150,36,114,114);
+ return n*d+end;
+}
+const logo=new Image();logo.src='logo.png';
+function idle(){cx.fillStyle='#00647b';cx.fillRect(0,0,W,H);if(logo.naturalWidth)cx.drawImage(logo,170,260,380,380);box('Elegí tomas y tocá «Ver vista previa»',H*.62,44,'#f8f1d6','#00647b',1)}
+logo.onload=()=>{if(!raf)idle()};
+function stopPrev(){cancelAnimationFrame(raf);raf=0;els.forEach(E=>E.video&&E.el.pause())}
+async function playPrev(){stopPrev();if(!rlPick.length)return toast('Elegí las tomas del reel');await document.fonts.load('58px Marcellus');if(!await prepEls())return toast('No se pudieron cargar las tomas');lastI=-1;const t0=performance.now();
+ const loop=now=>{let t=(now-t0)/1000;const tot=els.length*+$('#rlDur').value+2.4;t=t%tot;if(t<.05)lastI=-1;frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+$('#rlPlay').onclick=playPrev;
+let reelBlob=null;
+$('#rlRec').onclick=async ev=>{
+ if(!rlPick.length)return toast('Elegí las tomas del reel');
+ if(!window.MediaRecorder||!cv.captureStream)return toast('Este navegador no puede grabar video. Probá con Chrome o Safari actualizados.');
+ const b=ev.currentTarget;b.disabled=true;stopPrev();await document.fonts.load('58px Marcellus');
+ if(!await prepEls()){b.disabled=false;return toast('No se pudieron cargar las tomas')}
+ const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+ const rec=new MediaRecorder(cv.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:6e6}:{});const ch=[];
+ rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ const done=new Promise(r=>rec.onstop=r);rec.start(250);lastI=-1;
+ const t0=performance.now();
+ await new Promise(res=>{const loop=now=>{const t=(now-t0)/1000,tot=frame(t);$('#rlMsg').textContent='Grabando… '+Math.min(100,Math.round(t/tot*100))+' %';if(t>=tot)return res();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)});
+ rec.stop();await done;stopPrev();
+ reelBlob=new Blob(ch,{type:(mt||'video/webm').split(';')[0]});
+ const v=$('#rlVideo');v.src=URL.createObjectURL(reelBlob);$('#rlDone').hidden=false;
+ $('#rlMsg').textContent='Video listo · '+(reelBlob.size/1048576).toFixed(1).replace('.',',')+' MB';b.disabled=false;
+};
+$('#rlSave').onclick=()=>reelBlob&&saveFile('reel-geolefantina.'+(reelBlob.type.includes('mp4')?'mp4':'webm'),reelBlob);
+$('#rlLib').onclick=async()=>{
+ if(!reelBlob)return;const id=uid();let assetId=null;
+ if(assets){try{assetId=(await assets.upload(new File([reelBlob],'reel.'+(reelBlob.type.includes('mp4')?'mp4':'webm'),{type:reelBlob.type}))).id}catch(e){return toast('No se pudo guardar el video')}}else tmpUrl.set(id,URL.createObjectURL(reelBlob));
+ await put('media',{id,assetId,type:'video',name:'reel.'+(reelBlob.type.includes('mp4')?'mp4':'webm'),ts:Date.now(),producto:'Reel: '+(R.txt[rlPick[0]]||'productos'),desc:'Reel armado con la app',ideas:[],estado:''});
+ const cap=$('#rlCap').value,parts=cap.split(/\n\n(?=#)/);const d=new Date();d.setDate(d.getDate()+1);d.setHours(19,0,0,0);
+ openPost(null,{id:uid(),red:'instagram',formato:'reel',fecha:dtl(d),estado:'programado',texto:parts[0]||'',hashtags:(parts[1]||'').split(/\s+/).filter(Boolean),media:[id],ts:Date.now()});
+};
+
+/* ---------- resultados ---------- */
+$('#resTable').addEventListener('change',e=>{const i=e.target.dataset.met;if(!i)return;const p=S.posts.find(x=>x.id===i);put('posts',{...p,metricas:{...(p.metricas||{}),[e.target.dataset.f]:e.target.value===''?'':+e.target.value}})});
+$('#resAI').onclick=async ev=>{
+ const wm=S.posts.filter(p=>p.estado==='publicado'&&eng(p).a);if(!wm.length)return toast('Cargá el alcance de al menos una publicación');
+ if(!sample)return aiErr({});
+ const b=ev.currentTarget,out=$('#resOut');b.disabled=true;out.textContent='Pensando…';
+ const rows=wm.map(p=>{const m=media((p.media||[])[0]),x=p.metricas;return `${p.fecha} | ${NETS[p.red]} | ${p.formato} | producto: ${(m&&m.producto)||'-'} | alcance ${x.alcance} | me gusta ${x.likes||0} | coment ${x.comentarios||0} | compart ${x.compartidos||0} | guard ${x.guardados||0} | texto: ${p.texto.slice(0,120).replace(/\n/g,' ')}`}).join('\n');
+ try{await sample(`${brandCtx()}\nEstos son los resultados de las publicaciones:\n${rows}\nAnalizalos como un community manager experto, en texto plano sin markdown ni asteriscos: 1) qué funcionó mejor y por qué (producto, red, formato, horario, tipo de texto), 2) qué no funcionó, 3) cinco acciones concretas para la próxima semana. Si hay pocos datos, decilo y sé prudente con las conclusiones. Máximo 250 palabras.`,{modelTier:'default',onText:({text})=>{out.textContent=text}})}catch(e){out.textContent='';aiErr(e)}
+ b.disabled=false;
+};
+$('#rpGo').onclick=async ev=>{
+ const q=$('#rpIn').value.trim();if(!q)return toast('Pegá el comentario o mensaje');if(!sample)return aiErr({});
+ const b=ev.currentTarget,out=$('#rpOut');b.disabled=true;out.textContent='Escribiendo…';
+ try{await sample(`${brandCtx()}\nUn cliente escribió en redes:\n"""${q}"""\nEscribí una respuesta lista para enviar, breve, amable y en el tono de la marca. Si pregunta precios, stock o algo que no sabés, invitá a escribir por WhatsApp${S.brand.wa?' al '+S.brand.wa:''} sin inventar datos. Si es una queja, empatizá y ofrecé resolverlo por privado. Solo el texto de la respuesta, sin comillas.`,{modelTier:'quick',cache:false,onText:({text})=>{out.textContent=text}})}catch(e){out.textContent='';aiErr(e)}
+ b.disabled=false;
+};
+$('#rpCopy').onclick=()=>{const t=$('#rpOut').textContent.trim();if(t)copy(t)};
+
+/* ---------- marca ---------- */
+$('#brandForm').onsubmit=e=>{e.preventDefault();const f=e.target;for(const k of Object.keys(S.brand))if(f.elements[k])S.brand[k]=f.elements[k].value;saveBrand();$('#brandMsg').textContent='Guardado';setTimeout(()=>$('#brandMsg').textContent='',2500);render()};
+
+/* ---------- clave y copia de seguridad ---------- */
+$('#apiKey').value=getKey()?'••••••••••••':'';
+$('#keyForm').onsubmit=async e=>{e.preventDefault();const v=$('#apiKey').value.trim();const msg=$('#keyMsg');
+ if(!v||v.startsWith('••'))return msg.textContent='Pegá la clave completa.';
+ try{localStorage.setItem(KEY,v)}catch(er){return msg.textContent='No se pudo guardar la clave en este dispositivo.'}
+ initAI();aiState();msg.textContent='Probando…';
+ try{await sample('Respondé solo: ok',{modelTier:'quick'});msg.textContent='¡Listo! La IA funciona.';$('#apiKey').value='••••••••••••'}
+ catch(er){msg.textContent='No funcionó: '+(er.message||er)+'.'}};
+$('#keyDel').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}sample=null;aiState();$('#apiKey').value='';$('#keyMsg').textContent='Clave borrada.'};
+$('#bkOut').onclick=async()=>{const m=$('#bkMsg');m.textContent='Preparando copia…';
+ try{const blobs={};for(const x of S.media){if(x.assetId){const b=await idbGet('blobs',x.assetId);if(b)blobs[x.assetId]={type:b.type,data:await b64(b)}}}
+  const data=JSON.stringify({app:'geolefantina',v:1,fecha:new Date().toISOString(),brand:S.brand,posts:S.posts,media:S.media,blobs});
+  await dlLocal.save({filename:'geolefantina-copia-'+ymd(new Date())+'.json',data:new Blob([data],{type:'application/json'})});m.textContent='Copia lista.'}
+ catch(e){m.textContent='No se pudo armar la copia.'}};
+$('#bkIn').onclick=()=>$('#bkFile').click();
+$('#bkFile').onchange=async()=>{const f=$('#bkFile').files[0];$('#bkFile').value='';if(!f)return;const m=$('#bkMsg');m.textContent='Restaurando…';
+ try{const j=JSON.parse(await f.text());if(j.app!=='geolefantina')throw 0;
+  for(const [id,b] of Object.entries(j.blobs||{})){const bin=Uint8Array.from(atob(b.data),c=>c.charCodeAt(0));const blob=new Blob([bin],{type:b.type});await idbPut('blobs',id,blob);blobUrl.set(id,URL.createObjectURL(blob))}
+  for(const x of j.media||[])await db.doc('media/'+x.id).set(x);
+  for(const x of j.posts||[])await db.doc('posts/'+x.id).set(x);
+  if(j.brand){Object.assign(S.brand,j.brand);await saveBrand();renderBrand()}
+  m.textContent='Copia restaurada: '+(j.media||[]).length+' archivos y '+(j.posts||[]).length+' publicaciones.'}
+ catch(e){m.textContent='Ese archivo no es una copia válida de Geolefantina.'}};
+
+/* ---------- boot ---------- */
+route();idle();
+initAI();aiState();
+(async()=>{
+ try{idb=await idbOpen()}catch(e){lsLoad();render();$('#storeNote').textContent='Este navegador no permite guardar archivos: las fotos se pierden al cerrar la app.';setupApp();return}
+ assets=assetsLocal;dl=dlLocal;db=mkDb();
+ const keys=await idbKeys('blobs');
+ for(const k of keys){const b=await idbGet('blobs',k);if(b)blobUrl.set(k,URL.createObjectURL(b))}
+ const sub=col=>db.collection(col).onSnapshot(sn=>{S[col]=sn.docs.map(x=>({...x.data()}));render()});
+ sub('media');sub('posts');
+ db.doc('settings/brand').onSnapshot(sn=>{if(sn.exists){Object.assign(S.brand,sn.data());renderBrand()}});
+ $('#storeNote').textContent='Todo se guarda en este dispositivo. Descargá una copia de seguridad de vez en cuando.';
+ try{const used=new Set((await idbAll('kv','media/')).map(m=>m.assetId));for(const k of keys)if(!used.has(k))await idbDel('blobs',k)}catch(e){}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ setupApp();
+ if(!sample)toast('Para usar la IA, cargá tu clave en Mi marca','Ir',()=>location.hash='marca');
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>

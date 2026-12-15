@@ -1,0 +1,16 @@
+{
+  "name": "Geolefantina · Community manager con IA",
+  "short_name": "Geolefantina",
+  "description": "Subí fotos de tus productos y la IA crea textos, reels y el calendario de publicaciones.",
+  "lang": "es",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ea",
+  "theme_color": "#00647b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

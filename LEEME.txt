@@ -1,0 +1,22 @@
+GEOLEFANTINA · Community manager con IA (app independiente)
+
+1) PUBLICARLA (una sola vez, gratis)
+   La app tiene que estar en internet con https para poder instalarla en el celular.
+   Lo más fácil: entrá a https://app.netlify.com/drop, creá una cuenta gratis y
+   arrastrá esta carpeta entera. Te da un enlace del tipo https://algo.netlify.app
+   (también sirve GitHub Pages o cualquier hosting que sirva archivos estáticos).
+
+2) INSTALARLA
+   - Android (Chrome): abrí el enlace y tocá "Instalar app" arriba a la derecha,
+     o menú ⋮ > "Instalar aplicación".
+   - iPhone (Safari): abrí el enlace, tocá Compartir > "Agregar a pantalla de inicio".
+   - Compu (Chrome o Edge): botón "Instalar app" o el ícono de instalar en la barra de direcciones.
+
+3) ACTIVAR LA IA
+   Creá una clave en https://console.anthropic.com (API Keys) y cargá crédito.
+   En la app: Mi marca > Inteligencia artificial > pegá la clave > Guardar y probar.
+   La clave queda guardada solo en ese dispositivo.
+
+4) TUS DATOS
+   Fotos, publicaciones y resultados se guardan en el dispositivo donde usás la app.
+   Usá Mi marca > Copia de seguridad para guardarlos o pasarlos a otro dispositivo.
