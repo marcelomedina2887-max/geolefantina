@@ -30,6 +30,7 @@ Necesitás estas cuentas (todas tienen plan gratis para empezar, salvo la IA y l
 En **SQL Editor**, pegá y ejecutá, en este orden, el contenido de:
 1. `supabase/migrations/20261215000000_geo.sql`
 2. `supabase/migrations/20261215000100_geo_cron.sql`
+3. `supabase/migrations/20261215000200_geo_permisos.sql`
 
 Después ejecutá esto, cambiando los dos valores:
 
