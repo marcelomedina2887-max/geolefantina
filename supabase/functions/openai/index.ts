@@ -14,10 +14,14 @@ const ESTILOS: Record<string, string> = {
 };
 
 async function errorOpenAI(r: Response): Promise<never> {
-  let msg = `OpenAI respondió ${r.status}`;
-  try { const j = await r.json(); msg = j?.error?.message || msg; } catch { /* sin cuerpo */ }
+  let msg = `OpenAI respondió ${r.status}`, code = "";
+  let original = "";
+  try { const j = await r.json(); msg = j?.error?.message || msg; original = msg; code = j?.error?.code || j?.error?.type || ""; } catch { /* sin cuerpo */ }
+  console.error("OpenAI", r.status, code, msg);
   if (r.status === 401) msg = "La clave de OpenAI no es válida";
-  if (r.status === 429) msg = "OpenAI está ocupado o tu cuenta no tiene crédito. Probá en un rato.";
+  else if (code === "insufficient_quota" || code === "billing_hard_limit_reached" || /credit|quota|billing/i.test(original)) msg = "Tu cuenta de OpenAI no tiene crédito: cargá saldo en platform.openai.com → Settings → Billing.";
+  else if (r.status === 403 && /verif/i.test(msg)) msg = "OpenAI pide verificar tu organización para crear imágenes: platform.openai.com → Settings → Organization → Verify.";
+  else if (r.status === 429) msg = "OpenAI está con muchos pedidos o tu cuenta llegó a su límite. Probá en un minuto." + (original ? ` (OpenAI: ${original.slice(0, 200)})` : "");
   throw new Respuesta(502, msg);
 }
 
