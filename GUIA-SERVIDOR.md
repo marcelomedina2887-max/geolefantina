@@ -55,6 +55,14 @@ Y cargá los secretos (los mismos valores de antes donde corresponda):
 supabase secrets set ANTHROPIC_API_KEY=sk-ant-... CRON_SECRET=LA-MISMA-CLAVE-DEL-PASO-2 META_APP_ID=... META_APP_SECRET=... WA_VERIFY_TOKEN=OTRA-CLAVE-INVENTADA
 ```
 
+Para la **voz en off** de los reels y las **fotos profesionales con IA** sumá también tu clave de OpenAI (platform.openai.com → API keys):
+
+```bash
+supabase secrets set OPENAI_API_KEY=sk-...
+```
+
+Opcionales: `OPENAI_TTS_MODEL` (por defecto `gpt-4o-mini-tts`) y `OPENAI_IMAGE_MODEL` (por defecto `gpt-image-1`). Las fotos con `gpt-image-1` pueden pedir que verifiques tu organización en OpenAI.
+
 ## 4. Conectar la app con el servidor
 
 En el repositorio, editá `config.js`:

@@ -22,3 +22,7 @@ verify_jwt = false
 # La llama Meta (WhatsApp) y se valida con la firma de Meta
 [functions.whatsapp]
 verify_jwt = false
+
+# Voz en off e imágenes con OpenAI (la persona tiene que haber iniciado sesión)
+[functions.openai]
+verify_jwt = true

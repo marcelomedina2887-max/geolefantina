@@ -235,7 +235,7 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
 
  <!-- REELS -->
  <section class="view" id="v-reels">
-  <div class="sec"><div><h2>Productor de reels</h2><p class="mute">Elegí fotos o videos en orden. La IA escribe el guion y la app arma un video vertical 9:16 listo para Instagram, TikTok o Facebook.</p></div></div>
+  <div class="sec"><div><h2>Productor de reels</h2><p class="mute">Elegí fotos o videos en orden. La IA escribe el guion y la app arma un video vertical 9:16 con música<span class="nube"> y voz en off</span>, listo para Instagram, TikTok o Facebook.</p></div></div>
   <div class="reel">
    <div class="form">
     <div class="card"><h3>1. Tomas del reel</h3><p class="mute">Tocá en el orden en que querés que aparezcan (hasta 8).</p><div class="thumbs" id="rlSel"></div></div>
@@ -244,6 +244,8 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
      <div class="slides" id="rlSlides"></div>
      <label>Cierre (última pantalla)<input id="rlEnd" value="¡Hacé tu pedido!"></label>
      <label>Música de fondo<select id="rlMus"><option value="">Sin música</option><option value="dulce" selected>Dulce y suave</option><option value="alegre">Alegre</option><option value="elegante">Elegante</option></select></label>
+     <label class="nube">Voz en off<textarea id="rlVoz" placeholder="Geo la escribe junto con el guion. Dejala vacía si no querés voz."></textarea></label>
+     <label class="nube">Voz<select id="rlVozTipo"><option value="coral" selected>Cálida (femenina)</option><option value="nova">Alegre (femenina)</option><option value="sage">Serena (femenina)</option><option value="ash">Cercana (masculina)</option><option value="onyx">Grave (masculina)</option><option value="ballad">Suave (masculina)</option></select></label>
      <label>Segundos por toma<select id="rlDur"><option value="2">2 s</option><option value="2.5" selected>2,5 s</option><option value="3.5">3,5 s</option></select></label>
      <label>Texto para la publicación<textarea id="rlCap" placeholder="La IA lo completa con el guion"></textarea></label>
     </div>
@@ -696,12 +698,28 @@ function openMedia(id){
  <label>Descripción<textarea name="desc">${esc(m.desc)}</textarea></label>
  ${(m.ideas||[]).length?`<div><b>Ideas de la IA</b><ul>${m.ideas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
  ${m.calidad?`<p class="mute"><b>Consejo de foto:</b> ${esc(m.calidad)}</p>`:''}
- <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" type="button" id="mAI">Volver a analizar</button><button class="btn" type="button" id="mDl">Descargar</button><button class="btn" type="button" id="mDel">Eliminar</button><button class="btn" value="x" formnovalidate>Cerrar</button></div>`;
+ <div class="row"><button class="btn pri" value="save">Guardar</button><button class="btn" type="button" id="mAI">Volver a analizar</button>${NUBE&&m.type==='image'?'<button class="btn" type="button" id="mPro">✨ Foto pro con IA</button>':''}<button class="btn" type="button" id="mDl">Descargar</button><button class="btn" type="button" id="mDel">Eliminar</button><button class="btn" value="x" formnovalidate>Cerrar</button></div>`;
  pf.onsubmit=ev=>{if(ev.submitter&&ev.submitter.value==='save')put('media',{...m,producto:pf.elements.producto.value,desc:pf.elements.desc.value})};
  $('#mAI').onclick=()=>{dlg.close();put('media',{...m,estado:'analizando'});analyze({...m})};
  $('#mDl').onclick=()=>saveMedia(m);
+ if($('#mPro'))$('#mPro').onclick=()=>fotoPro(m);
  $('#mDel').onclick=()=>{dlg.close();del('media',m.id);toast('Archivo quitado de la biblioteca','Deshacer',()=>put('media',m))};
  dlg.showModal();
+}
+
+function fotoPro(m){
+ const box=document.createElement('div');box.className='card form';box.id='mProBox';
+ box.innerHTML=`<h3>✨ Foto profesional con IA</h3><p class="mute">Geo crea una versión publicitaria y fotorrealista con el mismo producto. La original no se toca: la nueva aparece en tu biblioteca.</p>
+ <label>Escena<select id="mpEst"><option value="estudio">Estudio, fondo crema</option><option value="madera">Mesa de madera, luz natural</option><option value="vidriera">Vidriera de pastelería</option><option value="fiesta">Festejo</option><option value="marca">Colores de Geolefantina</option></select></label>
+ <label>Formato<select id="mpFor"><option value="cuadrado">Cuadrado (posteo)</option><option value="vertical">Vertical (historia o reel)</option></select></label>
+ <label>Algo más (opcional)<input id="mpExtra" placeholder="ej.: con una taza de café al lado"></label>
+ <button class="btn pri" type="button" id="mpGo">Crear foto</button><p class="mute" id="mpMsg"></p>`;
+ const prev=$('#mProBox');if(prev)prev.remove();pf.appendChild(box);box.scrollIntoView({behavior:'smooth'});
+ $('#mpGo').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Creando…';$('#mpMsg').textContent='Puede tardar hasta un minuto.';
+  try{const r=await fn('openai',{accion:'imagen',negocio_id:NEG,path:m.assetId,estilo:$('#mpEst').value,formato:$('#mpFor').value,extra:$('#mpExtra').value});
+   const n={id:uid(),assetId:r.path,type:'image',name:(m.producto||'foto')+' (pro).jpeg',ts:Date.now(),producto:m.producto||'',desc:m.desc||'',ideas:[],estado:'analizando'};
+   await firmar([n]);await put('media',n);analyze(n);dlg.close();toast('Foto pro lista: ya está en tu biblioteca','Ver',()=>openMedia(n.id))}
+  catch(e){b.disabled=false;b.textContent='Crear foto';$('#mpMsg').textContent='No se pudo: '+(e.message||e)}};
 }
 
 /* ---------- post dialog ---------- */
@@ -782,9 +800,10 @@ $('#rlSlides').addEventListener('input',e=>{if(e.target.dataset.slide)R.txt[e.ta
 $('#rlAI').onclick=async ev=>{
  const ms=rlPick.map(media).filter(Boolean);if(!ms.length)return toast('Elegí las tomas del reel');
  const b=ev.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Escribiendo…';
- try{const r=await aiJSON(`${brandCtx()}\nVamos a hacer un reel vertical con estas ${ms.length} tomas, en este orden (imágenes adjuntas en el mismo orden):\n${mediaCtx(ms)}\nEscribí un texto en pantalla por toma (máximo 6 palabras cada uno, que cuenten una mini historia con gancho en la primera), un cierre corto con llamado a la acción y el texto de la publicación con hashtags.\nRespondé solo con JSON: {"textos":["..."],"cierre":"...","caption":"...","hashtags":["#..."]}`,await blobs(ms));
+ try{const r=await aiJSON(`${brandCtx()}\nVamos a hacer un reel vertical con estas ${ms.length} tomas, en este orden (imágenes adjuntas en el mismo orden):\n${mediaCtx(ms)}\nEscribí un texto en pantalla por toma (máximo 6 palabras cada uno, que cuenten una mini historia con gancho en la primera), un cierre corto con llamado a la acción y el texto de la publicación con hashtags.\n${NUBE?`También un guion de voz en off para leer en voz alta: natural, tentador y en el idioma de la marca, de unas ${Math.round((ms.length*+$('#rlDur').value+2)*2.3)} palabras, que termine invitando a pedir.\n`:''}Respondé solo con JSON: {"textos":["..."],"cierre":"...","caption":"...","hashtags":["#..."]${NUBE?',"voz":"..."':''}}`,await blobs(ms));
   ms.forEach((m,i)=>{if(r.textos&&r.textos[i])R.txt[m.id]=String(r.textos[i])});
   if(r.cierre)$('#rlEnd').value=String(r.cierre);
+  if(NUBE&&r.voz)$('#rlVoz').value=String(r.voz);
   $('#rlCap').value=String(r.caption||'')+(r.hashtags?'\n\n'+r.hashtags.map(String).join(' '):'');
   renderSlides();playPrev();
  }catch(e){aiErr(e)}
@@ -799,7 +818,7 @@ function box(t,y,size,bg,fg,a){if(!t)return;cx.font=`${size}px Marcellus, Georgi
  cx.globalAlpha=a;cx.fillStyle=bg;cx.beginPath();cx.roundRect?cx.roundRect((W-bw)/2,y,bw,bh,28):cx.rect((W-bw)/2,y,bw,bh);cx.fill();
  cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='top';ls.forEach((l,i)=>cx.fillText(l,W/2,y+22+i*lh));cx.globalAlpha=1}
 function frame(t){
- const d=+$('#rlDur').value,n=els.length,fade=.45,end=2.4;
+ const d=durToma(),n=els.length,fade=.45,end=2.4;
  cx.fillStyle='#00647b';cx.fillRect(0,0,W,H);
  if(t<n*d){const i=Math.floor(t/d),p=(t-i*d)/d,E=els[i];
   if(i!==lastI){lastI=i;if(E.video){E.el.currentTime=0;E.el.play().catch(()=>{})}}
@@ -823,8 +842,8 @@ function audio(){actx=actx||new (window.AudioContext||window.webkitAudioContext)
 // Música original generada en el momento: sin derechos de autor de terceros
 function musica(estilo,dur,dest){
  if(!estilo||!(window.AudioContext||window.webkitAudioContext))return()=>{};
- const ac=audio(),t0=ac.currentTime+.05,master=ac.createGain();
- master.gain.setValueAtTime(0,t0);master.gain.linearRampToValueAtTime(.22,t0+.6);master.gain.setValueAtTime(.22,t0+Math.max(.7,dur-1.6));master.gain.linearRampToValueAtTime(0,t0+dur);
+ const ac=audio(),t0=ac.currentTime+.05,master=ac.createGain(),mv=VOZ?.07:.22;
+ master.gain.setValueAtTime(0,t0);master.gain.linearRampToValueAtTime(mv,t0+.6);master.gain.setValueAtTime(mv,t0+Math.max(.7,dur-1.6));master.gain.linearRampToValueAtTime(0,t0+dur);
  master.connect(ac.destination);if(dest)master.connect(dest);
  const P={dulce:{bpm:84,prog:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]],wave:'triangle',vol:.06,beat:false},
   alegre:{bpm:112,prog:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],wave:'square',vol:.022,beat:true},
@@ -840,9 +859,24 @@ function musica(estilo,dur,dest){
   if(P.beat)for(let i=0;i<4;i++)bombo(t+i*b)}
  return()=>{try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime)}catch(e){}nodos.forEach(o=>{try{o.stop()}catch(e){}});try{master.disconnect()}catch(e){}};
 }
+// Voz en off (OpenAI, desde el servidor)
+let VOZ=null,vozCache={k:'',buf:null};
+const juntar=(a,b)=>()=>{a();b()};
+function durToma(){const d=+$('#rlDur').value,n=Math.max(1,els.length||rlPick.length);return VOZ?Math.max(d,(VOZ.duration+1.4-2.4)/n):d}
+async function cargarVoz(){
+ const txt=NUBE?($('#rlVoz').value||'').trim():'';VOZ=null;if(!txt)return true;
+ const k=$('#rlVozTipo').value+'|'+txt;if(vozCache.k===k){VOZ=vozCache.buf;return true}
+ $('#rlMsg').textContent='Geo está grabando la voz en off…';
+ try{const blob=await fn('openai',{accion:'voz',negocio_id:NEG,texto:txt,voz:$('#rlVozTipo').value});
+  if(!(blob instanceof Blob))throw{code:'api',message:'no llegó el audio'};
+  VOZ=await audio().decodeAudioData(await blob.arrayBuffer());vozCache={k,buf:VOZ};$('#rlMsg').textContent='';return true}
+ catch(e){$('#rlMsg').textContent='';toast('No se pudo crear la voz en off: '+(e.message||e));return false}
+}
+function hablar(dest){if(!VOZ)return()=>{};const ac=audio(),s=ac.createBufferSource(),g=ac.createGain();s.buffer=VOZ;s.connect(g);g.connect(ac.destination);if(dest)g.connect(dest);s.start(ac.currentTime+.35);
+ return()=>{try{s.stop()}catch(e){}try{g.disconnect()}catch(e){}}}
 function stopPrev(){cancelAnimationFrame(raf);raf=0;els.forEach(E=>E.video&&E.el.pause());stopMus();stopMus=()=>{}}
-async function playPrev(){stopPrev();if(!rlPick.length)return toast('Elegí las tomas del reel');await document.fonts.load('58px Marcellus');if(!await prepEls())return toast('No se pudieron cargar las tomas');lastI=-1;const t0=performance.now();let vuelta=-1;
- const loop=now=>{let t=(now-t0)/1000;const tot=els.length*+$('#rlDur').value+2.4;const v=Math.floor(t/tot);if(v!==vuelta){vuelta=v;stopMus();stopMus=musica($('#rlMus').value,tot)}t=t%tot;if(t<.05)lastI=-1;frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+async function playPrev(){stopPrev();if(!rlPick.length)return toast('Elegí las tomas del reel');await document.fonts.load('58px Marcellus');if(!await prepEls())return toast('No se pudieron cargar las tomas');if(!await cargarVoz())return;lastI=-1;const t0=performance.now();let vuelta=-1;
+ const loop=now=>{let t=(now-t0)/1000;const tot=els.length*durToma()+2.4;const v=Math.floor(t/tot);if(v!==vuelta){vuelta=v;stopMus();stopMus=juntar(musica($('#rlMus').value,tot),hablar())}t=t%tot;if(t<.05)lastI=-1;frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
 $('#rlPlay').onclick=playPrev;
 let reelBlob=null;
 $('#rlRec').onclick=async ev=>{
@@ -850,10 +884,11 @@ $('#rlRec').onclick=async ev=>{
  if(!window.MediaRecorder||!cv.captureStream)return toast('Este navegador no puede grabar video. Probá con Chrome o Safari actualizados.');
  const b=ev.currentTarget;b.disabled=true;stopPrev();await document.fonts.load('58px Marcellus');
  if(!await prepEls()){b.disabled=false;return toast('No se pudieron cargar las tomas')}
- const est=$('#rlMus').value,tot0=els.length*+$('#rlDur').value+2.4;
+ if(!await cargarVoz()){b.disabled=false;return}
+ const est=$('#rlMus').value,tot0=els.length*durToma()+2.4;
  const pistas=[...cv.captureStream(30).getVideoTracks()];
- if(est&&(window.AudioContext||window.webkitAudioContext)){const dest=audio().createMediaStreamDestination();stopMus=musica(est,tot0,dest);pistas.push(...dest.stream.getAudioTracks())}
- const tipos=est?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']:['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+ if((est||VOZ)&&(window.AudioContext||window.webkitAudioContext)){const dest=audio().createMediaStreamDestination();stopMus=juntar(musica(est,tot0,dest),hablar(dest));pistas.push(...dest.stream.getAudioTracks())}
+ const tipos=(est||VOZ)?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']:['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
  const mt=tipos.find(t=>MediaRecorder.isTypeSupported(t))||'';
  const rec=new MediaRecorder(new MediaStream(pistas),mt?{mimeType:mt,videoBitsPerSecond:6e6}:{});const ch=[];
  rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
