@@ -246,7 +246,16 @@ dialog .in{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
      <label>Duración del reel<select id="rlLen"><option value="">Según las tomas</option><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">60 segundos</option></select></label>
      <p class="note" id="rlLenNota">Con una duración fija, Geo reparte el tiempo entre las tomas. Para 45 o 60 segundos conviene elegir 8 tomas o más.</p>
      <label>Música de fondo<select id="rlMus"><option value="">Sin música</option><optgroup label="Música de Geo (libre de derechos)" id="rlMusGeo"></optgroup><optgroup label="Tus pistas" id="rlMusMias"></optgroup></select></label>
-     <div class="row"><button type="button" class="btn sm" id="rlMusOir">▶ Escuchar</button><button type="button" class="btn sm" id="rlMusUp">⬆ Subir pista musical</button><button type="button" class="btn sm" id="rlMusDel" hidden>Quitar esta pista</button><input type="file" id="rlMusFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>
+     <div class="row"><button type="button" class="btn sm" id="rlMusOir">▶ Escuchar</button><button type="button" class="btn sm" id="rlMusUp">⬆ Subir pista musical</button><button type="button" class="btn sm" id="rlMusDel" hidden>Quitar esta pista</button><button type="button" class="btn sm" id="rlMusBuscar" aria-expanded="false">🔎 Buscar música libre</button><input type="file" id="rlMusFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>
+     <div class="card" id="rlMusLibre" hidden style="padding:14px 16px"><style>#rlMusLibre a.btn{text-decoration:none}</style>
+      <p style="margin:0 0 8px"><b>Música gratis que podés usar en tus reels</b></p>
+      <div class="row" style="flex-wrap:wrap">
+       <a class="btn sm" href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">Biblioteca de audio de YouTube</a>
+       <a class="btn sm" href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay Music</a>
+       <a class="btn sm" href="https://uppbeat.io/" target="_blank" rel="noopener">Uppbeat</a>
+      </div>
+      <p class="note" style="margin:8px 0 0">1. Buscá un tema (por ejemplo «happy», «acoustic», «café») y descargalo en MP3. 2. Volvé acá y tocá «⬆ Subir pista musical». Si el tema pide mencionar al autor, copiá el crédito y pegalo en el texto de la publicación. En YouTube entrás con tu cuenta de Google.</p>
+     </div>
      <p class="note">Subí música propia o con licencia (MP3, M4A, WAV, hasta 20 MB). Instagram y Facebook pueden silenciar videos con canciones comerciales.</p>
      <label class="nube">Voz en off<textarea id="rlVoz" placeholder="Geo la escribe junto con el guion. Dejala vacía si no querés voz."></textarea></label>
      <label class="nube">Voz<select id="rlVozTipo"><option value="coral" selected>Cálida (femenina)</option><option value="nova">Alegre (femenina)</option><option value="sage">Serena (femenina)</option><option value="ash">Cercana (masculina)</option><option value="onyx">Grave (masculina)</option><option value="ballad">Suave (masculina)</option></select></label>
@@ -946,6 +955,7 @@ $('#rlMusOir').onclick=async()=>{
  $('#rlMusOir').textContent='■ Parar';const t=setTimeout(()=>{if(oirStop)$('#rlMusOir').click()},12000);
  oirStop=()=>{clearTimeout(t);st()}};
 $('#rlMusUp').onclick=()=>$('#rlMusFile').click();
+$('#rlMusBuscar').onclick=e=>{const box=$('#rlMusLibre');box.hidden=!box.hidden;e.currentTarget.setAttribute('aria-expanded',String(!box.hidden))};
 $('#rlMusFile').onchange=async()=>{
  const f=$('#rlMusFile').files[0];$('#rlMusFile').value='';if(!f)return;
  if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name))return toast('Elegí un archivo de audio (MP3, M4A o WAV)');
