@@ -1,0 +1,74 @@
+{
+  "name": "geoceldas",
+  "productName": "GeoCeldas",
+  "version": "1.0.0",
+  "description": "Geolocalización de celdas y visualización forense en mapas",
+  "author": "CipherAnalyst",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test pruebas/*.test.mjs",
+    "vendor": "node vendor.mjs",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
+  },
+  "build": {
+    "appId": "ar.geoceldas.app",
+    "productName": "GeoCeldas",
+    "copyright": "Creado por CipherAnalyst",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      {
+        "from": "..",
+        "to": "www",
+        "filter": [
+          "index.html",
+          "estilos.css",
+          "ayuda.html",
+          "js/**",
+          "vendor/**",
+          "iconos/**"
+        ]
+      }
+    ],
+    "icon": "../iconos/icono-512.png",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "GeoCeldas-Instalador-${version}.${ext}",
+      "language": "3082"
+    },
+    "portable": {
+      "artifactName": "GeoCeldas-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "category": "Science",
+      "artifactName": "GeoCeldas-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "docx": "^9.21.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "leaflet": "^1.9.4",
+    "read-excel-file": "^9.3.32",
+    "write-excel-file": "^4.1.23"
+  }
+}
