@@ -2,6 +2,8 @@
 
 Geolocalización de celdas y visualización forense en mapas. Creado por CipherAnalyst.
 
+El [manual de usuario](manual.html) también está en [PDF](GeoCeldas-Manual.pdf) y dentro de la aplicación, en el botón Manual.
+
 ## Instalar
 
 | Equipo | Cómo |

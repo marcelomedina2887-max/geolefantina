@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="CipherAnalyst"><title>Manual de usuario de GeoCeldas</title><link rel="icon" href="iconos/icono-192.png">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#16232e;font:16px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 18px 60px}header{display:flex;gap:18px;align-items:center;margin-bottom:22px}header img{width:76px}header p{margin:0;color:#52616d}
+h1{font-size:31px;line-height:1.15;margin:0}h2{font-size:23px;line-height:1.25;margin:46px 0 10px;padding-top:14px;border-top:2px solid #16232e}h3{font-size:17.5px;margin:24px 0 6px}
+p{margin:0 0 12px}li{margin-bottom:6px}a{color:#0f6d7c}figure{margin:16px 0 20px}figure img{display:block;max-width:100%;border:1px solid #b9c2c7;border-radius:8px}figure.m img{max-width:min(100%,470px)}figure.c img{max-width:min(100%,280px)}figcaption{font-size:14px;color:#52616d;margin-top:6px}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:16px}td,th{border:1px solid #b9c2c7;padding:7px 10px;text-align:left;vertical-align:top}th{background:#16232e;color:#fff}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:#eef1f2;border-radius:4px}code{padding:1px 5px;overflow-wrap:anywhere}pre{padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ojo{background:#fdeedd;color:#5c2b00;border-radius:8px;padding:12px 15px;margin:14px 0}.ojo p:last-child{margin:0}nav ol{columns:2;column-gap:36px}
+footer{margin-top:50px;font-weight:600}
+@media (max-width:600px){nav ol{columns:1}h1{font-size:26px}}
+@media print{@page{size:A4;margin:16mm 15mm 18mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10.5pt}main{max-width:none;padding:0}h2,h3{break-after:avoid}figure,tr,.ojo,pre{break-inside:avoid}figure img{max-height:118mm}figure.m img{max-width:98mm}figure.c img{max-width:62mm}table{font-size:9.5pt}a{color:inherit;text-decoration:none}}
+</style></head><body><main>
+<header><img src="iconos/icono-192.png" alt=""><div><h1>Manual de usuario de GeoCeldas</h1><p>Versión 1.0.1. Creado por CipherAnalyst.</p></div></header>
+<p>GeoCeldas lee informes de telefonía, busca dónde está cada antena y dibuja su sector de cobertura en un mapa. Con eso podés revisar la secuencia de una línea y generar un informe firmado.</p>
+<nav aria-label="Contenido"><ol><li><a href="#instalar">Instalar</a></li><li><a href="#pantalla">Conocer la pantalla</a></li><li><a href="#cargar">Cargar registros</a></li><li><a href="#ubicar">Ubicar las antenas</a></li><li><a href="#sector">Ajustar el sector</a></li><li><a href="#analizar">Analizar</a></li><li><a href="#ia">Usar el asistente de IA</a></li><li><a href="#informes">Generar informes</a></li><li><a href="#casos">Guardar y mover casos</a></li><li><a href="#interpretar">Interpretar los resultados</a></li><li><a href="#privacidad">Cuidar los datos</a></li><li><a href="#problemas">Resolver problemas</a></li></ol></nav>
+
+<h2 id="instalar">1. Instalar</h2>
+<div class="t"><table><thead><tr><th>Equipo</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Windows, sin instalar</td><td>Abrí <b>GeoCeldas-Portable</b>. Funciona desde un pendrive y guarda los casos al lado, en la carpeta <code>GeoCeldas-datos</code>. Para llevarte todo, copiá el programa y esa carpeta.</td></tr>
+<tr><td>Windows, instalada</td><td>Abrí <b>GeoCeldas-Instalador</b> y seguí los pasos.</td></tr>
+<tr><td>Android</td><td>Abrí la página de GeoCeldas en Chrome y tocá <b>Instalar</b>.</td></tr>
+<tr><td>iPhone</td><td>Abrí la página en Safari, tocá Compartir y elegí Agregar a inicio.</td></tr></tbody></table></div>
+<p>Los programas para Windows no tienen certificado de firma de código. Si aparece «Windows protegió su PC», tocá <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Hacelo solo si lo bajaste de la página oficial de descargas.</p>
+<p>La aplicación abre sin conexión. Los mapas, las búsquedas y el asistente necesitan internet.</p>
+
+<h2 id="pantalla">2. Conocer la pantalla</h2>
+<figure><img src="manual/04-mapa.jpg" alt="Pantalla principal con la lista de antenas y el mapa"><figcaption>Caso de ejemplo con datos ficticios.</figcaption></figure>
+<ul><li><b>Arriba:</b> el nombre del caso, que también sirve para cambiar de caso, y los botones Importar, Informes, Ajustes, Manual y Asistente IA.</li><li><b>A la izquierda:</b> Antenas, Registros, Puntos y Bitácora.</li><li><b>Sobre el mapa:</b> los filtros.</li><li><b>Debajo del mapa:</b> la línea de tiempo.</li><li><b>Botón de capas del mapa:</b> cambia entre calles, satélite y mapa oficial del IGN, y oculta o muestra la cobertura, la secuencia y los puntos.</li></ul>
+<p>Para practicar, creá un caso y tocá <b>Ver un ejemplo</b>.</p>
+
+<h2 id="cargar">3. Cargar registros</h2>
+<h3>Pegar o elegir un archivo</h3>
+<ol><li>Tocá <b>Importar</b>.</li><li>Pegá los renglones, o tocá <b>Elegir archivos</b> para cargar Excel (.xlsx), CSV o texto.</li><li>Tocá <b>Importar</b> y revisá el resumen.</li></ol>
+<figure class="m"><img src="manual/02-importar.jpg" alt="Ventana para importar registros"></figure>
+<p>De un PDF, copiá el texto y pegalo. Un Excel viejo (.xls) hay que guardarlo primero como .xlsx. Este es el formato que reconoce:</p>
+<pre>Localización  Si  Celular  (341) 5550000  TELEFONIA EJEMPLO (MOVILES)  No  25/12/2026 02:59:09  25/12/2026 02:59:09  00:00  ZGERPEH11 (2G) - RIO SALADO-1618-PUEBLO ESTHER-SANTA FE - [A:0 - R:3.07]</pre>
+<div class="t"><table><thead><tr><th>Parte</th><th>Cómo la toma GeoCeldas</th></tr></thead><tbody><tr><td><code>ZGERPEH11 (2G)</code></td><td>Código de celda y tecnología</td></tr><tr><td><code>RIO SALADO-1618-PUEBLO ESTHER-SANTA FE</code></td><td>Calle, altura, localidad y provincia de la antena</td></tr><tr><td><code>A:0</code></td><td>Azimut: hacia dónde apunta, en grados desde el norte</td></tr><tr><td><code>R:3.07</code></td><td>Radio de cobertura, en kilómetros</td></tr></tbody></table></div>
+<p>Los renglones idénticos se cargan una sola vez y la aplicación te dice cuántos omitió. Los que no pudo leer quedan en la <b>Bitácora</b>. Es normal que ahí aparezcan los títulos de las columnas.</p>
+<h3>Cargar dato por dato</h3>
+<ol><li>Tocá <b>Importar</b> y después <b>Dato por dato</b>. También está en Registros, como <b>Agregar registro</b>.</li><li>Completá la línea, el inicio y el código de celda. Indicá la dirección con su provincia, o la latitud y longitud.</li><li>Tocá <b>Guardar y cargar otro</b>. Cuando termines, tocá <b>Terminar</b>.</li></ol>
+<figure class="m"><img src="manual/03-dato.jpg" alt="Formulario de carga dato por dato"></figure>
+<p>Si escribís el código de una celda ya cargada, se completan sus datos. Para corregir un registro hecho a mano, elegilo en Registros, tocá <b>Quitar</b> y cargalo de nuevo. Los registros importados no se pueden quitar.</p>
+
+<h2 id="ubicar">4. Ubicar las antenas</h2>
+<ol><li>En Antenas, tocá <b>Buscar en mapas</b>. La aplicación busca todas las que faltan.</li><li>Mirá qué precisión consiguió cada una.</li><li>Abrí cada antena, revisala y tocá <b>Marcar como verificada</b> cuando estés conforme.</li></ol>
+<div class="t"><table><thead><tr><th>Precisión</th><th>Qué significa</th></tr></thead><tbody><tr><td>Altura exacta</td><td>Encontró la calle y el número</td></tr><tr><td>Calle, sin altura exacta</td><td>Encontró la calle. La antena puede estar a varias cuadras</td></tr><tr><td>Solo localidad</td><td>El punto es el centro de la localidad. Hay que ubicarla</td></tr><tr><td>Antena registrada en OpenStreetMap</td><td>Elegiste una torre cargada en ese mapa</td></tr><tr><td>Catálogo de antenas</td><td>Salió de tu propio listado</td></tr><tr><td>Ubicada a mano</td><td>La marcaste o escribiste las coordenadas</td></tr></tbody></table></div>
+<figure><img src="manual/05-antena.jpg" alt="Una antena abierta con sus opciones y su sector en el mapa"></figure>
+<h3>Si la ubicación no convence</h3>
+<ul><li><b>Antenas cercanas</b> muestra torres registradas alrededor. Tocá <b>Usar</b> en la que corresponda. Puede ser de otra empresa, así que contrastala.</li><li><b>Street View</b> y <b>Google Maps</b> sirven para mirar el lugar.</li><li><b>Marcar en el mapa</b> te deja hacer clic en el punto. También podés arrastrar el marcador de la antena abierta.</li><li><b>Latitud, longitud</b> acepta coordenadas, por ejemplo <code>-33.0725, -60.5790</code>.</li></ul>
+<p>Las antenas sin verificar se dibujan con línea punteada y figuran así en el informe.</p>
+<h3>Usar un listado propio de antenas</h3>
+<p>En <b>Ajustes</b>, tocá <b>Cargar CSV</b>. El archivo necesita las columnas <code>codigo</code>, <code>lat</code> y <code>lon</code>. Puede sumar <code>azimut</code>, <code>apertura</code> y <code>radio</code>, que completan lo que el informe no trae.</p>
+
+<h2 id="sector">5. Ajustar el sector</h2>
+<p>Tocá una celda para abrir su sector. Podés cambiar azimut, apertura y radio, o marcarla como omnidireccional. Después tocá <b>Aplicar</b>. El valor original del informe queda a la vista y el cambio se anota en la Bitácora.</p>
+<div class="ojo"><p><b>La apertura es un supuesto.</b> El informe no la trae y GeoCeldas usa 120°. Pedile el dato a la prestadora si el caso lo requiere.</p><p><b>Azimut 0</b> puede querer decir norte o antena omnidireccional. Confirmalo antes de sacar conclusiones.</p></div>
+
+<h2 id="analizar">6. Analizar</h2>
+<h3>Filtros</h3><p>Filtrá por línea, fechas o franja horaria. La franja incluye la hora inicial y no la final: de 22 a 06 toma desde las 22:00:00 hasta las 05:59:59. Los filtros también se aplican a los informes.</p>
+<h3>Secuencia</h3><p>Tocá ▶ para recorrer los registros en orden, mové la línea de tiempo o elegí un registro de la lista. <b>Ver todo</b> vuelve a la vista completa.</p>
+<figure><img src="manual/06-secuencia.jpg" alt="Un registro elegido y su sector resaltado"></figure>
+<p>La línea que une antenas indica el orden, no el camino recorrido.</p>
+<h3>Traslados a revisar</h3><p>Registros avisa cuando dos registros seguidos de una línea exigen más de 150 km/h, aun descontando los radios de cobertura. Puede ser una antena mal ubicada, un horario erróneo o un uso simultáneo.</p>
+<h3>Puntos de interés</h3><p>En Puntos, escribí un nombre y una dirección o coordenadas. Si dejás el lugar vacío, lo elegís en el mapa. La aplicación indica qué celdas lo cubren y a qué distancia está cada antena.</p>
+<figure><img src="manual/07-puntos.jpg" alt="Un punto de interés dentro de la cobertura de una celda"></figure>
+
+<h2 id="ia">7. Usar el asistente de IA</h2>
+<ol><li>Creá una clave en platform.claude.com y cargá crédito. El uso se cobra en tu cuenta.</li><li>En <b>Ajustes</b>, pegala y tocá <b>Guardar</b>. En un equipo compartido, destildá <b>Recordar en este equipo</b>.</li><li>Abrí <b>Asistente IA</b> y escribí tu pedido, o elegí una sugerencia.</li></ol>
+<figure class="c"><img src="manual/09-ia.jpg" alt="Panel del asistente con sugerencias"></figure>
+<p>Puede buscar antenas con direcciones difíciles, resumir movimientos, comparar líneas y mostrar algo en el mapa. Las ubicaciones que propone quedan sin verificar y no puede cambiar las que ya verificaste. Para modificar un sector, primero te pide permiso.</p>
+<div class="ojo"><p>El asistente puede equivocarse. Contrastá lo que dice con los registros que cita, por ejemplo R12, antes de usarlo en un informe.</p></div>
+
+<h2 id="informes">8. Generar informes</h2>
+<ol><li>Aplicá los filtros que correspondan y elegí el fondo de mapa.</li><li>Tocá <b>Informes</b> y completá expediente, destinatario, tus datos y observaciones.</li><li>Dibujá tu firma o cargá una imagen.</li><li>Elegí un formato, o <b>Todos los formatos (.zip)</b>.</li></ol>
+<figure class="m"><img src="manual/10-informes.jpg" alt="Ventana de informes con datos, firma y formatos"></figure>
+<div class="t"><table><thead><tr><th>Formato</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>PDF</td><td>Presentar o imprimir</td></tr><tr><td>Word</td><td>Editar o sumar a otro escrito</td></tr><tr><td>Excel</td><td>Trabajar las tablas, una hoja por sección</td></tr><tr><td>HTML</td><td>Ver el informe en cualquier navegador</td></tr><tr><td>CSV</td><td>Registros filtrados, con coordenadas y renglón original</td></tr><tr><td>KML</td><td>Google Earth. Lleva todo el caso, sin filtros</td></tr><tr><td>GeoJSON</td><td>QGIS y otros sistemas de mapas. Lleva todo el caso, sin filtros</td></tr><tr><td>JSON</td><td>Respaldo completo para abrir en otra copia de GeoCeldas</td></tr></tbody></table></div>
+<figure class="m"><img src="manual/11-pdf.jpg" alt="Primera página de un informe en PDF"></figure>
+<p>PDF, Word, Excel y HTML llevan mapa, firma y la leyenda «Creado por CipherAnalyst». La firma es una imagen, no una firma digital con certificado. Si necesitás una, firmá el PDF después con tu herramienta habitual.</p>
+<h3>Comprobar que un archivo no cambió</h3><p>Cada archivo importado o exportado deja su huella SHA-256 en la Bitácora. El .zip también trae <code>SHA256.txt</code>. En Windows podés calcularla con <code>certutil -hashfile "informe.pdf" SHA256</code> y comparar. Si firmás o editás el archivo, la huella cambia.</p>
+
+<h2 id="casos">9. Guardar y mover casos</h2>
+<p>Todo se guarda solo. Tocá el nombre del caso para crear, abrir o borrar. Borrar no se puede deshacer.</p>
+<p>Para respaldar un caso o pasarlo a otro equipo, exportalo como <b>Caso completo (.json)</b>. En el otro equipo, tocá el nombre del caso y después <b>Abrir archivo de caso</b>. En el navegador, borrar los datos del sitio borra también los casos, así que hacé respaldos.</p>
+
+<h2 id="interpretar">10. Interpretar los resultados</h2>
+<ul><li>Una celda indica una <b>zona probable</b> donde estaba el equipo. No prueba un punto exacto ni quién lo usaba.</li><li>El sector es una cobertura nominal. El relieve, los edificios y la carga de la red pueden hacer que un teléfono use una antena que no es la más cercana.</li><li>Que un punto esté dentro del sector no prueba que el teléfono estuvo ahí. Que esté fuera tampoco lo descarta.</li><li>Los horarios se muestran como figuran en el informe. Confirmá con la prestadora qué huso usa.</li><li>Confirmá también que <code>A</code> sea el azimut y <code>R</code> el radio en kilómetros.</li></ul>
+
+<h2 id="privacidad">11. Cuidar los datos</h2>
+<div class="t"><table><thead><tr><th>Qué usás</th><th>Qué sale del equipo</th></tr></thead><tbody><tr><td>Casos e informes</td><td>Nada. Se guardan en el equipo, sin cifrar</td></tr><tr><td>Búsqueda de antenas y puntos</td><td>Direcciones o coordenadas, hacia Georef Argentina y OpenStreetMap. No van teléfonos ni fechas</td></tr><tr><td>Fondo del mapa</td><td>La zona que estás mirando, hacia el proveedor del mapa elegido</td></tr><tr><td>Asistente de IA</td><td>Lo que escribís y los datos que consulta, hacia Anthropic, que los conserva 30 días. Los teléfonos del caso salen con alias. Nombres y otros datos que escribas salen tal cual</td></tr></tbody></table></div>
+<p>En un pendrive, usá cifrado del dispositivo, por ejemplo BitLocker. Consultá si tu organismo permite enviar datos de la causa a un servicio de IA.</p>
+
+<h2 id="problemas">12. Resolver problemas</h2>
+<div class="t"><table><thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>No lee los renglones</td><td>Miralos en Bitácora. Tienen que incluir número, fecha y celda con su dirección. Si son pocos, cargalos dato por dato</td></tr>
+<tr><td>No encuentra una antena</td><td>Probá con el asistente, buscala en Google Maps o marcala a mano</td></tr>
+<tr><td>«Antenas cercanas» no trae nada</td><td>No todas las torres están en OpenStreetMap. Que no aparezca no significa que no exista</td></tr>
+<tr><td>«Demasiadas consultas»</td><td>Esperá un minuto y volvé a buscar</td></tr>
+<tr><td>El mapa se ve gris</td><td>Revisá internet o cambiá el fondo con el botón de capas</td></tr>
+<tr><td>La clave de IA no es válida</td><td>Copiala de nuevo en Ajustes, completa y sin espacios</td></tr>
+<tr><td>En la portable no aparecen los casos</td><td>Verificá que <code>GeoCeldas-datos</code> esté al lado del programa</td></tr></tbody></table></div>
+<footer>Creado por CipherAnalyst</footer></main></body></html>

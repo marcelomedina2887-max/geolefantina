@@ -43,4 +43,4 @@ jobs:
       - run: |
           v="geoceldas-v$(node -p "require('./geoceldas/escritorio/package.json').version")"
           if gh release view "$v" >/dev/null 2>&1; then echo "La versión $v ya está publicada"; exit 0; fi
-          gh release create "$v" exe/*.exe --target "$GITHUB_SHA" --title "GeoCeldas ${v#geoceldas-v}" --notes "Instalador y versión portable para Windows. Creado por CipherAnalyst."
+          gh release create "$v" exe/*.exe geoceldas/GeoCeldas-Manual.pdf --target "$GITHUB_SHA" --title "GeoCeldas ${v#geoceldas-v}" --notes "Instalador y versión portable para Windows, y manual de usuario. Creado por CipherAnalyst."
