@@ -12,7 +12,7 @@ let ventana;
 
 function crear() {
   ventana = new BrowserWindow({ width: 1440, height: 900, minWidth: 380, minHeight: 500, backgroundColor: '#eef1f2', icon: path.join(RAIZ, 'iconos/icono-512.png'), webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false } });
-  const externo = (u) => { if (/^https:\/\/www\.(google\.com\/maps|openstreetmap\.org)\//.test(u)) shell.openExternal(u); };
+  const externo = (u) => { if (/^https:\/\/(www\.(google\.com\/maps|openstreetmap\.org)\/|ollama\.com\/download$)/.test(u)) shell.openExternal(u); };
   ventana.webContents.setWindowOpenHandler(({ url }) => {
     if (url === 'app://geoceldas/manual.html') return { action: 'allow', overrideBrowserWindowOptions: { width: 960, height: 860 } };
     externo(url); return { action: 'deny' };
@@ -29,7 +29,7 @@ app.whenReady().then(() => {
   });
   // OpenStreetMap pide que cada aplicación se identifique.
   session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://*.openstreetmap.org/*', 'https://overpass-api.de/*', 'https://overpass.private.coffee/*'] }, (d, cb) => cb({ requestHeaders: { ...d.requestHeaders, 'User-Agent': 'GeoCeldas/' + app.getVersion() } }));
-  session.defaultSession.setPermissionRequestHandler((_w, p, cb) => cb(p === 'persistent-storage' || p === 'clipboard-sanitized-write'));
+  session.defaultSession.setPermissionRequestHandler((_w, p, cb) => cb(p === 'persistent-storage' || p === 'clipboard-sanitized-write' || /^(local-network|loopback-network)/.test(p)));
   Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]) : null);
   crear();
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) crear(); });

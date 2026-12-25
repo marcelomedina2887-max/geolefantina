@@ -3,7 +3,8 @@ import * as N from './nucleo.js';
 import * as M from './mapas.js';
 import { casos, cache } from './almacen.js';
 import * as I from './informes.js';
-import { Asistente } from './ia.js';
+import { Asistente, contrastar } from './ia.js';
+import * as Loc from './local.js';
 
 const $ = (s) => document.querySelector(s), esc = N.esc;
 const COLORES = ['#1f6fb4', '#c2410c', '#6d3fb0', '#0b7a4b', '#b0246b', '#8a6a00', '#33566b', '#7a3b1d'];
@@ -397,26 +398,46 @@ async function exportar(v) {
 
 // ---------- Asistente ----------
 const clave = () => sessionStorage.getItem('geoceldas.clave') || localStorage.getItem('geoceldas.clave') || '';
+const usaClaude = () => localStorage.getItem('geoceldas.motor') === 'claude';
+const contextoIA = () => +localStorage.getItem('geoceldas.contexto') || 16384;
+/** El motor elegido en Ajustes, o null si falta configurarlo. Lo normal es un modelo local. */
+function motorIA() {
+  if (usaClaude()) return clave() ? { tipo: 'claude', clave: clave() } : null;
+  const modelo = localStorage.getItem('geoceldas.modelo');
+  return modelo ? { tipo: 'local', modelo, contexto: contextoIA() } : null;
+}
 const asistente = new Asistente({ caso: () => E.caso, aplicarFiltro, confirmar: (t) => confirmar(t, 'Aplicar'), cambiarSitio, ajustarCeldas });
-const PASOS = { resumen_caso: 'Leyó el resumen del caso', consultar_registros: 'Consultó registros', analizar_traslados: 'Analizó traslados', puntos_de_interes: 'Revisó los puntos de interés', buscar_sitio: 'Buscó la dirección de una antena', buscar_direccion: 'Buscó en el mapa', antenas_cercanas: 'Buscó antenas cercanas', ubicar_sitio: 'Propuso una ubicación', ajustar_celdas: 'Propuso cambiar celdas', mostrar_en_mapa: 'Actualizó el mapa' };
+const PASOS = { corregir: 'Encontró diferencias con el caso y corrige la respuesta', resumen_caso: 'Leyó el resumen del caso', consultar_registros: 'Consultó registros', analizar_traslados: 'Analizó traslados', coincidencias: 'Buscó coincidencias entre líneas', puntos_de_interes: 'Revisó los puntos de interés', buscar_sitio: 'Buscó la dirección de una antena', buscar_direccion: 'Buscó en el mapa', antenas_cercanas: 'Buscó antenas cercanas', ubicar_sitio: 'Propuso una ubicación', ajustar_celdas: 'Propuso cambiar celdas', mostrar_en_mapa: 'Actualizó el mapa' };
 const charla = $('#charla');
 function charlaVacia() {
-  charla.innerHTML = `<div class="vacio"><p>Puede buscar antenas difíciles, resumir movimientos y contrastar horarios con celdas.</p><p class="mudo">Lo que preguntes y los datos que consulte del caso se envían a Anthropic. Los teléfonos cargados se reemplazan por alias antes de salir.</p>${clave() ? `<div class="sug">${['Ubicá las antenas que faltan y explicame en qué te basaste', 'Resumí los movimientos de cada línea en orden cronológico', '¿Qué líneas usaron la misma antena en horarios cercanos?'].map((t) => `<button data-a="sugerir">${t}</button>`).join('')}</div>` : '<button class="principal" data-a="ajustes">Cargar clave de IA</button>'}</div>`;
+  const m = motorIA();
+  charla.innerHTML = `<div class="vacio"><p>Puede buscar antenas difíciles, resumir movimientos y contrastar horarios con celdas.</p><p class="mudo">${usaClaude() ? 'Lo que preguntes y los datos que consulte del caso se envían a Anthropic. Los teléfonos cargados se reemplazan por alias antes de salir.' : `${m ? `Usa ${esc(m.modelo)}, que corre en esta computadora.` : 'Usa un modelo de IA que corre en esta computadora.'} Tus preguntas y los registros no salen del equipo. Si le pedís buscar una antena, la dirección se consulta en los mapas.`}</p>${m ? `<div class="sug">${['Ubicá las antenas que faltan y explicame en qué te basaste', 'Resumí los movimientos de cada línea en orden cronológico', '¿Qué líneas usaron la misma antena en horarios cercanos?'].map((t) => `<button data-a="sugerir">${t}</button>`).join('')}</div>` : `<button class="principal" data-a="ajustes">${usaClaude() ? 'Cargar clave de IA' : 'Elegir modelo local'}</button>`}</div>`;
 }
-function msj(clase, t) { const d = document.createElement('div'); d.className = 'msj ' + clase; if (clase === 'ia') d.innerHTML = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); else d.textContent = t; charla.append(d); charla.scrollTop = charla.scrollHeight; return d; }
+// El modelo escribe con marcas simples: negrita y viñetas.
+const conFormato = (t) => esc(t).replace(/^(\s*)\*\s+/gm, '$1• ').replace(/`([^`\n]+)`/g, '$1').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function msj(clase, t) { const d = document.createElement('div'); d.className = 'msj ' + clase; if (clase === 'ia') d.innerHTML = conFormato(t); else d.textContent = t; charla.append(d); charla.scrollTop = charla.scrollHeight; return d; }
 let ocupado = false;
 async function preguntar(t) {
   if (!t.trim() || ocupado) return;
-  if (!clave()) return dlgAjustes();
+  const motor = motorIA();
+  if (!motor) return dlgAjustes();
   charla.querySelector('.vacio')?.remove(); ocupado = true; $('#btn-enviar').textContent = 'Detener';
-  msj('yo', t); let act = msj('paso', 'Pensando…'), resp = null; const caso = E.caso;
+  msj('yo', t); let act = msj('paso', motor.tipo === 'local' ? 'Pensando… La primera respuesta puede demorar.' : 'Pensando…'), resp = null; const caso = E.caso;
   try {
-    await asistente.preguntar(t, clave(), {
-      alTexto: (x) => { if (E.caso !== caso) return; act.remove(); resp ||= msj('ia', ''); resp.innerHTML = esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); charla.scrollTop = charla.scrollHeight; },
-      alPaso: (n, e) => { if (E.caso !== caso) return; act.remove(); const d = msj('paso', PASOS[n] + (e?.texto ? `: ${e.texto}` : '')); if (resp) charla.insertBefore(d, resp); act = msj('paso', 'Pensando…'); },
+    await asistente.preguntar(t, motor, {
+      alTexto: (x) => { if (E.caso !== caso) return; act.remove(); resp ||= msj('ia', ''); resp.innerHTML = conFormato(x); charla.scrollTop = charla.scrollHeight; },
+      alPaso: (n, e) => { if (E.caso !== caso) return; act.remove(); const d = msj('paso', (PASOS[n] || n) + (e?.texto ? `: ${e.texto}` : '')); if (resp) charla.insertBefore(d, resp); act = msj('paso', 'Pensando…'); },
     });
+    if (resp && E.caso === caso) mostrarControl(resp, t, caso);
   } catch (e) { if (E.caso === caso) { msj('error', e.message); if (e.message !== 'Cancelado') form_ia.t.value ||= t; } }
   act.remove(); ocupado = false; $('#btn-enviar').textContent = 'Enviar';
+}
+// Debajo de cada respuesta van los registros citados, tomados del caso y no de la IA.
+function mostrarControl(resp, pregunta, caso) {
+  const { citados, avisos } = contrastar(resp.textContent, caso, pregunta); if (!citados.length && !avisos.length) return;
+  const d = document.createElement('details'); d.className = 'control'; d.open = !!avisos.length;
+  d.innerHTML = `<summary>${avisos.length ? 'Revisá esta respuesta' : `${plural(citados.length, 'registro citado', 'registros citados')}, según el caso`}</summary>${avisos.map((x) => `<p class="ojo">${esc(x)}</p>`).join('')}${citados.length ? `<ul>${citados.map((r) => `<li><b>${r.id}</b> ${fecha(r.inicio)}, ${esc(r.linea)}<br>${esc(N.dirTexto(caso.sitios[caso.celdas[r.celdas[0]].sitio]))}</li>`).join('')}</ul>` : ''}`;
+  charla.append(d); charla.scrollTop = charla.scrollHeight;
 }
 const form_ia = $('#form-ia');
 form_ia.addEventListener('submit', (e) => { e.preventDefault(); if (ocupado) return asistente.cancelar(); const t = form_ia.t.value; form_ia.t.value = ''; preguntar(t); });
@@ -425,14 +446,54 @@ function verIA(si) { $('#asistente').hidden = !si; $('#btn-ia').setAttribute('ar
 
 function dlgAjustes() {
   const n = catalogo().length;
-  dialogo(`<h2>Ajustes</h2><form data-f="ajustes"><label class="campo">Clave de IA de Anthropic<input type="password" name="clave" autocomplete="off" value="${esc(clave())}" placeholder="sk-ant-…"></label><label><input type="checkbox" name="recordar"${sessionStorage.getItem('geoceldas.clave') ? '' : ' checked'}> Recordar en este equipo</label>
-  <p class="mudo">Se crea en platform.claude.com y el uso se cobra en esa cuenta. Se guarda sin cifrar en este equipo${ESCRITORIO ? ' (en la versión portable, dentro de la carpeta de datos)' : ''}; si es compartido, no la recuerdes.</p><div class="pie"><button class="principal">Guardar</button></div></form>
+  const nube = usaClaude();
+  dialogo(`<h2>Ajustes</h2><form data-f="ajustes"><label class="campo">Asistente de IA<select name="motor"><option value="local"${nube ? '' : ' selected'}>Modelo local, en esta computadora</option><option value="claude"${nube ? ' selected' : ''}>Claude, por internet</option></select></label>
+  <div id="aj-local"${nube ? ' hidden' : ''}><div id="aj-modelos" role="status">Buscando modelos…</div><label class="campo">Memoria de conversación<select name="contexto">${Loc.CONTEXTOS.map(([n, t]) => `<option value="${n}"${n === contextoIA() ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+  <div id="aj-claude"${nube ? '' : ' hidden'}><label class="campo">Clave de IA de Anthropic<input type="password" name="clave" autocomplete="off" value="${esc(clave())}" placeholder="sk-ant-…"></label><label><input type="checkbox" name="recordar"${sessionStorage.getItem('geoceldas.clave') ? '' : ' checked'}> Recordar en este equipo</label>
+  <p class="mudo">Se crea en platform.claude.com y el uso se cobra en esa cuenta. Se guarda sin cifrar en este equipo${ESCRITORIO ? ' (en la versión portable, dentro de la carpeta de datos)' : ''}; si es compartido, no la recuerdes.</p></div><div class="pie"><button class="principal">Guardar</button></div></form>
   <h3>Catálogo de antenas</h3><p>${n ? plural(n, 'antena cargada', 'antenas cargadas') + '. Se usa antes de buscar en mapas.' : 'Cargá un CSV con columnas codigo, lat, lon y, si tenés, azimut, apertura y radio.'}</p><div class="fila"><button data-a="catalogo">Cargar CSV</button>${n ? '<button class="peligro" data-a="borrar-catalogo">Borrar catálogo</button>' : ''}<button data-a="borrar-cache">Olvidar búsquedas guardadas</button></div><div class="pie"><button data-a="cerrar">Cerrar</button></div>`);
+  $('#dlg [name=motor]').onchange = (e) => { const n = e.target.value === 'claude'; $('#aj-local').hidden = n; $('#aj-claude').hidden = !n; };
+  verModelos();
+}
+let bajada = null;
+async function verModelos() {
+  if (bajada) return pintarBajada();
+  const caja = () => $('#aj-modelos'); if (!caja()) return;
+  caja().textContent = 'Buscando modelos…';
+  const r = await Loc.estado(); if (!caja() || bajada) return;
+  const actual = localStorage.getItem('geoceldas.modelo'), otra = '<button type="button" data-a="ver-modelos">Buscar de nuevo</button>';
+  if (r.estado === 'apagado') {
+    caja().innerHTML = `<p><b>No encontré Ollama en esta computadora.</b> Es el programa gratuito que hace funcionar los modelos.</p><ol><li>Instalalo desde <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a> y abrilo.</li><li>Volvé acá y tocá Buscar de nuevo.</li></ol>${ESCRITORIO ? '' : '<p class="mudo">Desde el navegador, permití el acceso a la red local si te lo pide. En un celular no funciona: usá la versión para Windows.</p>'}${otra}`; return;
+  }
+  if (r.estado === 'bloqueado') {
+    caja().innerHTML = `<p><b>Ollama está abierto, pero no autorizó a esta página.</b> La versión para Windows no necesita este paso.</p><ol><li>Cerrá Ollama desde el ícono junto al reloj.</li><li>En Windows, buscá «variables de entorno» y creá <code>OLLAMA_ORIGINS</code> con el valor <code>${esc(location.origin)}</code></li><li>Abrí Ollama y tocá Buscar de nuevo.</li></ol>${otra}`; return;
+  }
+  const faltan = Loc.SUGERIDOS.filter((s) => !r.modelos.some((m) => m.id === s.id));
+  caja().innerHTML = (r.modelos.length ? `<label class="campo">Modelo<select name="modelo">${r.modelos.map((m) => `<option value="${esc(m.id)}"${m.id === actual ? ' selected' : ''}>${esc(m.id)} (${(m.bytes / 1e9).toFixed(1).replace('.', ',')} GB)</option>`).join('')}</select></label>` : '<p><b>Ollama está listo, pero falta un modelo.</b> Descargá uno para empezar.</p>')
+    + (r.descartados ? `<p class="mudo">${plural(r.descartados, 'modelo no aparece', 'modelos no aparecen')} porque no puede consultar el caso o corre en la nube de Ollama.</p>` : '')
+    + `<details${r.modelos.length ? '' : ' open'}><summary>Descargar un modelo</summary>${faltan.map((s) => `<p>${s.texto}. <button type="button" data-a="bajar-modelo" data-v="${s.id}">Descargar</button></p>`).join('')}<div class="fila"><input id="otro-modelo" placeholder="Otro modelo de Ollama" aria-label="Nombre de otro modelo de Ollama"><button type="button" data-a="bajar-modelo">Descargar</button></div></details>`;
+}
+function pintarBajada() {
+  const caja = $('#aj-modelos'); if (!caja) return;
+  if (!caja.querySelector('progress')) caja.innerHTML = `<p>Descargando <b>${esc(bajada.modelo)}</b>. Podés cerrar esta ventana y seguir trabajando.</p><progress max="1" style="width:100%" aria-label="Avance de la descarga"></progress><p class="mudo" data-gb></p><button type="button" data-a="cortar-bajada">Cancelar descarga</button>`;
+  if (bajada.total) { caja.querySelector('progress').value = bajada.hecho / bajada.total; caja.querySelector('[data-gb]').textContent = `${(bajada.hecho / 1e9).toFixed(1)} de ${(bajada.total / 1e9).toFixed(1)} GB`.replaceAll('.', ','); }
+}
+async function bajarModelo(modelo) {
+  if (!modelo || bajada) return;
+  if (Loc.esRemoto({ model: modelo })) return toast('Ese modelo corre en la nube de Ollama. Elegí uno local.');
+  bajada = { modelo, hecho: 0, total: 0, corte: new AbortController() }; pintarBajada();
+  try {
+    await Loc.descargar(modelo, (h, t) => { bajada.hecho = h; bajada.total = t; pintarBajada(); }, bajada.corte.signal);
+    const id = (await Loc.estado()).modelos.map((m) => m.id).find((x) => x === modelo || x === modelo + ':latest');
+    if (id && !localStorage.getItem('geoceldas.modelo')) localStorage.setItem('geoceldas.modelo', id);
+    toast(id ? `Listo, ${id} quedó instalado.` : `${modelo} se descargó, pero no puede consultar el caso. Elegí otro.`); if (!asistente.mensajes.length && !ocupado) charlaVacia();
+  } catch (e) { toast(e.name === 'AbortError' ? 'Descarga cancelada. Si la repetís, sigue desde donde quedó.' : 'No pude descargarlo: ' + Loc.explicarLocal(e)); }
+  bajada = null; verModelos();
 }
 
 // ---------- Acciones ----------
 const A = {
-  cerrar: () => dlg.close(), casos: dlgCasos, importar: () => dlgImportar(), exportar: dlgInformes, ajustes: dlgAjustes, 'manual-usuario': () => { window.open('manual.html', '_blank', 'noopener'); }, exp: (d) => exportar(d.v),
+  cerrar: () => dlg.close(), casos: dlgCasos, importar: () => dlgImportar(), exportar: dlgInformes, ajustes: dlgAjustes, 'ver-modelos': verModelos, 'bajar-modelo': (d) => bajarModelo(d.v || $('#otro-modelo').value.trim()), 'cortar-bajada': () => bajada?.corte.abort(), 'manual-usuario': () => { window.open('manual.html', '_blank', 'noopener'); }, exp: (d) => exportar(d.v),
   solapa: (d) => { E.solapa = d.v; pintar(); $('#panel').scrollTop = 0; },
   ia: () => verIA($('#asistente').hidden), 'ia-nueva': () => { asistente.cancelar(); asistente.reiniciar(); charlaVacia(); }, sugerir: (d, b) => preguntar(b.textContent),
   'importar-texto': async () => { const t = $('#imp-t').value; if (!t.trim()) return toast('Pegá al menos un renglón.'); finImportacion([await importarTexto(t, 'Texto pegado')]); },
@@ -504,7 +565,14 @@ const F = {
     const p = N.leerCoordenadas(lugar) || (await M.buscarLibre(lugar))[0]; if (!p) return toast('No encontré ese lugar.'); agregarPunto(nombre, p); if (p.detalle) toast('Ubicado en ' + p.detalle);
   },
   'caso-nuevo': async (f) => { const c = N.nuevoCaso(f.nombre.value.trim()); await casos.guardar(c); dlg.close(); abrirCaso(c); },
-  ajustes: (f) => { const v = f.clave.value.trim(); localStorage.removeItem('geoceldas.clave'); sessionStorage.removeItem('geoceldas.clave'); if (v) (f.recordar.checked ? localStorage : sessionStorage).setItem('geoceldas.clave', v); dlg.close(); if (!asistente.mensajes.length) charlaVacia(); toast(v ? 'Clave guardada.' : 'Clave quitada.'); },
+  ajustes: (f) => {
+    const v = f.clave.value.trim(), nube = f.motor.value === 'claude';
+    localStorage.setItem('geoceldas.motor', f.motor.value); localStorage.setItem('geoceldas.contexto', f.contexto.value);
+    if (f.modelo) localStorage.setItem('geoceldas.modelo', f.modelo.value);
+    localStorage.removeItem('geoceldas.clave'); sessionStorage.removeItem('geoceldas.clave'); if (v) (f.recordar.checked ? localStorage : sessionStorage).setItem('geoceldas.clave', v);
+    if (!nube && !f.modelo) { if (!asistente.mensajes.length) charlaVacia(); return toast('Guardado. Falta elegir un modelo local.'); }
+    dlg.close(); if (!asistente.mensajes.length) charlaVacia(); toast(nube && !v ? 'Guardado. Falta la clave de IA.' : 'Ajustes guardados.');
+  },
 };
 document.addEventListener('submit', (e) => { const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); Promise.resolve(F[f.dataset.f](f)).catch((x) => toast(x.message)); });
 
