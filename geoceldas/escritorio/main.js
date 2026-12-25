@@ -13,7 +13,10 @@ let ventana;
 function crear() {
   ventana = new BrowserWindow({ width: 1440, height: 900, minWidth: 380, minHeight: 500, backgroundColor: '#eef1f2', icon: path.join(RAIZ, 'iconos/icono-512.png'), webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false } });
   const externo = (u) => { if (/^https:\/\/www\.(google\.com\/maps|openstreetmap\.org)\//.test(u)) shell.openExternal(u); };
-  ventana.webContents.setWindowOpenHandler(({ url }) => { externo(url); return { action: 'deny' }; });
+  ventana.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === 'app://geoceldas/manual.html') return { action: 'allow', overrideBrowserWindowOptions: { width: 960, height: 860 } };
+    externo(url); return { action: 'deny' };
+  });
   ventana.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('app://geoceldas/')) e.preventDefault(); });
   ventana.loadURL('app://geoceldas/index.html');
 }

@@ -432,7 +432,7 @@ function dlgAjustes() {
 
 // ---------- Acciones ----------
 const A = {
-  cerrar: () => dlg.close(), casos: dlgCasos, importar: () => dlgImportar(), exportar: dlgInformes, ajustes: dlgAjustes, exp: (d) => exportar(d.v),
+  cerrar: () => dlg.close(), casos: dlgCasos, importar: () => dlgImportar(), exportar: dlgInformes, ajustes: dlgAjustes, 'manual-usuario': () => { window.open('manual.html', '_blank', 'noopener'); }, exp: (d) => exportar(d.v),
   solapa: (d) => { E.solapa = d.v; pintar(); $('#panel').scrollTop = 0; },
   ia: () => verIA($('#asistente').hidden), 'ia-nueva': () => { asistente.cancelar(); asistente.reiniciar(); charlaVacia(); }, sugerir: (d, b) => preguntar(b.textContent),
   'importar-texto': async () => { const t = $('#imp-t').value; if (!t.trim()) return toast('Pegá al menos un renglón.'); finImportacion([await importarTexto(t, 'Texto pegado')]); },
