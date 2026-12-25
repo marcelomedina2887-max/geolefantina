@@ -35,7 +35,9 @@ Los `.exe` están en Releases del repositorio. No tienen certificado de firma de
 
 - Los casos se guardan solo en el equipo, sin cifrar. En un pendrive o una computadora compartida, protegé la carpeta.
 - Las búsquedas en mapas envían direcciones o coordenadas de antenas, nunca teléfonos ni fechas. El fondo de mapa pide la zona que estás mirando.
-- El asistente envía a Anthropic lo que escribís y los datos que consulta. Los teléfonos cargados salen con alias. El modelo usado requiere que Anthropic conserve los datos 30 días. Se paga con tu propia clave.
+- El asistente usa por defecto un modelo local, a través de [Ollama](https://ollama.com/download): las preguntas y los registros no salen del equipo. Se excluyen los modelos que Ollama corre en su nube.
+- Si elegís Claude en Ajustes, se envía a Anthropic lo que escribís y los datos que consulta, con alias en lugar de teléfonos. Anthropic los conserva 30 días y se paga con tu clave.
+- Debajo de cada respuesta, la aplicación muestra los registros citados según el caso y avisa si algo no coincide.
 - Cada importación y cada exportación deja su SHA-256 en la Bitácora.
 
 ## Desarrollo

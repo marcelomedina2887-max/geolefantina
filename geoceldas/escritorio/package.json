@@ -1,7 +1,7 @@
 {
   "name": "geoceldas",
   "productName": "GeoCeldas",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Geolocalización de celdas y visualización forense en mapas",
   "author": "CipherAnalyst",
   "private": true,

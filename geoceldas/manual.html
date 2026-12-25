@@ -14,7 +14,7 @@ footer{margin-top:50px;font-weight:600}
 @media (max-width:600px){nav ol{columns:1}h1{font-size:26px}}
 @media print{@page{size:A4;margin:16mm 15mm 18mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10.5pt}main{max-width:none;padding:0}h2,h3{break-after:avoid}figure,tr,.ojo,pre{break-inside:avoid}figure img{max-height:118mm}figure.m img{max-width:98mm}figure.c img{max-width:62mm}table{font-size:9.5pt}a{color:inherit;text-decoration:none}}
 </style></head><body><main>
-<header><img src="iconos/icono-192.png" alt=""><div><h1>Manual de usuario de GeoCeldas</h1><p>Versión 1.0.1. Creado por CipherAnalyst.</p></div></header>
+<header><img src="iconos/icono-192.png" alt=""><div><h1>Manual de usuario de GeoCeldas</h1><p>Versión 1.1.0. Creado por CipherAnalyst.</p></div></header>
 <p>GeoCeldas lee informes de telefonía, busca dónde está cada antena y dibuja su sector de cobertura en un mapa. Con eso podés revisar la secuencia de una línea y generar un informe firmado.</p>
 <nav aria-label="Contenido"><ol><li><a href="#instalar">Instalar</a></li><li><a href="#pantalla">Conocer la pantalla</a></li><li><a href="#cargar">Cargar registros</a></li><li><a href="#ubicar">Ubicar las antenas</a></li><li><a href="#sector">Ajustar el sector</a></li><li><a href="#analizar">Analizar</a></li><li><a href="#ia">Usar el asistente de IA</a></li><li><a href="#informes">Generar informes</a></li><li><a href="#casos">Guardar y mover casos</a></li><li><a href="#interpretar">Interpretar los resultados</a></li><li><a href="#privacidad">Cuidar los datos</a></li><li><a href="#problemas">Resolver problemas</a></li></ol></nav>
 
@@ -25,7 +25,7 @@ footer{margin-top:50px;font-weight:600}
 <tr><td>Android</td><td>Abrí la página de GeoCeldas en Chrome y tocá <b>Instalar</b>.</td></tr>
 <tr><td>iPhone</td><td>Abrí la página en Safari, tocá Compartir y elegí Agregar a inicio.</td></tr></tbody></table></div>
 <p>Los programas para Windows no tienen certificado de firma de código. Si aparece «Windows protegió su PC», tocá <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Hacelo solo si lo bajaste de la página oficial de descargas.</p>
-<p>La aplicación abre sin conexión. Los mapas, las búsquedas y el asistente necesitan internet.</p>
+<p>La aplicación abre sin conexión. Los mapas y las búsquedas necesitan internet.</p>
 
 <h2 id="pantalla">2. Conocer la pantalla</h2>
 <figure><img src="manual/04-mapa.jpg" alt="Pantalla principal con la lista de antenas y el mapa"><figcaption>Caso de ejemplo con datos ficticios.</figcaption></figure>
@@ -69,10 +69,23 @@ footer{margin-top:50px;font-weight:600}
 <figure><img src="manual/07-puntos.jpg" alt="Un punto de interés dentro de la cobertura de una celda"></figure>
 
 <h2 id="ia">7. Usar el asistente de IA</h2>
-<ol><li>Creá una clave en platform.claude.com y cargá crédito. El uso se cobra en tu cuenta.</li><li>En <b>Ajustes</b>, pegala y tocá <b>Guardar</b>. En un equipo compartido, destildá <b>Recordar en este equipo</b>.</li><li>Abrí <b>Asistente IA</b> y escribí tu pedido, o elegí una sugerencia.</li></ol>
-<figure class="c"><img src="manual/09-ia.jpg" alt="Panel del asistente con sugerencias"></figure>
-<p>Puede buscar antenas con direcciones difíciles, resumir movimientos, comparar líneas y mostrar algo en el mapa. Las ubicaciones que propone quedan sin verificar y no puede cambiar las que ya verificaste. Para modificar un sector, primero te pide permiso.</p>
-<div class="ojo"><p>El asistente puede equivocarse. Contrastá lo que dice con los registros que cita, por ejemplo R12, antes de usarlo en un informe.</p></div>
+<p>El asistente usa un modelo de IA que corre en tu computadora. Tus preguntas y los registros no salen del equipo, no necesita clave y no tiene costo por uso.</p>
+<h3>Prepararlo</h3>
+<ol><li>Instalá Ollama desde ollama.com/download y dejalo abierto. Es el programa gratuito que hace funcionar los modelos.</li><li>En GeoCeldas, abrí <b>Ajustes</b>. Si no aparece ningún modelo, tocá <b>Descargar</b> en el recomendado.</li><li>Elegí el modelo y tocá <b>Guardar</b>.</li></ol>
+<figure class="m"><img src="manual/08-ajustes.jpg" alt="Ajustes con un modelo local elegido"></figure>
+<div class="t"><table><thead><tr><th>Modelo</th><th>Descarga</th><th>Cuándo elegirlo</th></tr></thead><tbody><tr><td><code>gemma4:e2b</code></td><td>4,6 GB</td><td>Recomendado. Equipos con 8 GB de memoria libre</td></tr><tr><td><code>gemma4:e4b</code></td><td>6,6 GB</td><td>Más lento, conviene solo con placa de video</td></tr></tbody></table></div>
+<p>También podés escribir el nombre de otro modelo de Ollama. Los más grandes se equivocan menos y piden más memoria. Internet hace falta para descargar el modelo y para buscar antenas en los mapas, no para conversar.</p>
+<p>Sin placa de video, la primera respuesta puede demorar uno o dos minutos.</p>
+<h3>Preguntar</h3>
+<p>Abrí <b>Asistente IA</b> y escribí tu pedido, o elegí una sugerencia. Puede resumir movimientos, buscar coincidencias entre líneas, buscar antenas y mostrar algo en el mapa. Las ubicaciones que propone quedan sin verificar y no puede cambiar las que ya verificaste. Para modificar un sector, primero te pide permiso.</p>
+<figure class="c"><img src="manual/09-ia.jpg" alt="Respuesta del asistente con el control de registros citados"></figure>
+<h3>Controlar la respuesta</h3>
+<p>GeoCeldas compara cada respuesta con el caso, sin usar IA. Debajo muestra los registros citados con su fecha, línea y antena verdaderas. Si encuentra una diferencia, aparece <b>Revisá esta respuesta</b> con el detalle.</p>
+<div class="ojo"><p>El control revisa registros, horarios, líneas y antenas. No revisa las conclusiones ni los cálculos. Contrastá siempre la respuesta con la pestaña Registros antes de usarla en un informe.</p></div>
+<h3>Usarlo desde el navegador</h3>
+<p>La versión para Windows se conecta sola. En la página web hay que autorizarla una vez: creá la variable de entorno <code>OLLAMA_ORIGINS</code> con la dirección que te muestra Ajustes y volvé a abrir Ollama. En celulares el modelo local no funciona.</p>
+<h3>Usar Claude por internet</h3>
+<p>En Ajustes podés cambiar a <b>Claude, por internet</b>. Suele acertar más, pero envía datos del caso a Anthropic. Necesita una clave de platform.claude.com y el uso se cobra en tu cuenta.</p>
 
 <h2 id="informes">8. Generar informes</h2>
 <ol><li>Aplicá los filtros que correspondan y elegí el fondo de mapa.</li><li>Tocá <b>Informes</b> y completá expediente, destinatario, tus datos y observaciones.</li><li>Dibujá tu firma o cargá una imagen.</li><li>Elegí un formato, o <b>Todos los formatos (.zip)</b>.</li></ol>
@@ -90,8 +103,8 @@ footer{margin-top:50px;font-weight:600}
 <ul><li>Una celda indica una <b>zona probable</b> donde estaba el equipo. No prueba un punto exacto ni quién lo usaba.</li><li>El sector es una cobertura nominal. El relieve, los edificios y la carga de la red pueden hacer que un teléfono use una antena que no es la más cercana.</li><li>Que un punto esté dentro del sector no prueba que el teléfono estuvo ahí. Que esté fuera tampoco lo descarta.</li><li>Los horarios se muestran como figuran en el informe. Confirmá con la prestadora qué huso usa.</li><li>Confirmá también que <code>A</code> sea el azimut y <code>R</code> el radio en kilómetros.</li></ul>
 
 <h2 id="privacidad">11. Cuidar los datos</h2>
-<div class="t"><table><thead><tr><th>Qué usás</th><th>Qué sale del equipo</th></tr></thead><tbody><tr><td>Casos e informes</td><td>Nada. Se guardan en el equipo, sin cifrar</td></tr><tr><td>Búsqueda de antenas y puntos</td><td>Direcciones o coordenadas, hacia Georef Argentina y OpenStreetMap. No van teléfonos ni fechas</td></tr><tr><td>Fondo del mapa</td><td>La zona que estás mirando, hacia el proveedor del mapa elegido</td></tr><tr><td>Asistente de IA</td><td>Lo que escribís y los datos que consulta, hacia Anthropic, que los conserva 30 días. Los teléfonos del caso salen con alias. Nombres y otros datos que escribas salen tal cual</td></tr></tbody></table></div>
-<p>En un pendrive, usá cifrado del dispositivo, por ejemplo BitLocker. Consultá si tu organismo permite enviar datos de la causa a un servicio de IA.</p>
+<div class="t"><table><thead><tr><th>Qué usás</th><th>Qué sale del equipo</th></tr></thead><tbody><tr><td>Casos e informes</td><td>Nada. Se guardan en el equipo, sin cifrar</td></tr><tr><td>Búsqueda de antenas y puntos</td><td>Direcciones o coordenadas, hacia Georef Argentina y OpenStreetMap. No van teléfonos ni fechas</td></tr><tr><td>Fondo del mapa</td><td>La zona que estás mirando, hacia el proveedor del mapa elegido</td></tr><tr><td>Asistente con modelo local</td><td>Nada, salvo las direcciones o coordenadas que busque en los mapas</td></tr><tr><td>Asistente con Claude</td><td>Lo que escribís y los datos que consulta, hacia Anthropic, que los conserva 30 días. Los teléfonos del caso salen con alias. Nombres y otros datos que escribas salen tal cual</td></tr></tbody></table></div>
+<p>En un pendrive, usá cifrado del dispositivo, por ejemplo BitLocker. Si vas a usar Claude, consultá si tu organismo permite enviar datos de la causa a un servicio de IA.</p>
 
 <h2 id="problemas">12. Resolver problemas</h2>
 <div class="t"><table><thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody>
@@ -100,6 +113,8 @@ footer{margin-top:50px;font-weight:600}
 <tr><td>«Antenas cercanas» no trae nada</td><td>No todas las torres están en OpenStreetMap. Que no aparezca no significa que no exista</td></tr>
 <tr><td>«Demasiadas consultas»</td><td>Esperá un minuto y volvé a buscar</td></tr>
 <tr><td>El mapa se ve gris</td><td>Revisá internet o cambiá el fondo con el botón de capas</td></tr>
-<tr><td>La clave de IA no es válida</td><td>Copiala de nuevo en Ajustes, completa y sin espacios</td></tr>
+<tr><td>No encuentra Ollama</td><td>Fijate que esté abierto, con su ícono junto al reloj, y tocá <b>Buscar de nuevo</b> en Ajustes</td></tr>
+<tr><td>El pedido no entra en la memoria de conversación</td><td>Tocá <b>Nueva charla</b>, preguntá por una línea o fecha, o elegí una memoria más larga en Ajustes</td></tr>
+<tr><td>El asistente es muy lento</td><td>Elegí la memoria corta y cerrá otros programas. Con placa de video responde mucho más rápido</td></tr>
 <tr><td>En la portable no aparecen los casos</td><td>Verificá que <code>GeoCeldas-datos</code> esté al lado del programa</td></tr></tbody></table></div>
 <footer>Creado por CipherAnalyst</footer></main></body></html>
